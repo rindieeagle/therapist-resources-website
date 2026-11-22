@@ -4,8 +4,8 @@
   "status": "publish",
   "date": "2026-05-06T07:39:42",
   "date_gmt": "2026-05-06T12:39:42Z",
-  "modified": "2026-11-22T07:49:19",
-  "modified_gmt": "2026-11-22T12:49:19Z",
+  "modified": "2026-11-22T07:49:33",
+  "modified_gmt": "2026-11-22T12:49:33Z",
   "link": "https://therapistresources.com/blog/session-start-and-stop-times-progress-notes/",
   "canonical_url": "https://therapistresources.com/blog/session-start-and-stop-times-progress-notes/",
   "wp_link": "https://blog.reagleeagle.com/session-start-and-stop-times-progress-notes/",
@@ -44,6 +44,11 @@
     "height": 667
   },
   "tags": [
+    {
+      "id": 24,
+      "name": "clinical documentation",
+      "slug": "clinical-documentation"
+    },
     {
       "id": 138,
       "name": "CPT codes",
