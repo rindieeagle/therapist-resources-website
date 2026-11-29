@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import CreditBadge from '@/components/CreditBadge';
+import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
 
 const Hero = () => {
   return (
@@ -16,7 +17,7 @@ const Hero = () => {
           className="container relative z-10 mx-auto max-w-5xl"
         >
           <a
-            href="https://goldenthread.therapistresources.com"
+            href={WIR_COURSE_LINKS.bundle}
             className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#BFDDE9] bg-[#ECF5FA] px-4 py-2 text-xs font-bold uppercase tracking-[0.04em] text-primary transition-colors hover:border-primary hover:bg-accent dark:border-white/20 dark:bg-white/10 dark:text-cyan-100 dark:hover:bg-white/15"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#9F90C9] shadow-[0_0_8px_rgba(159,144,201,0.55)]" aria-hidden="true"></span>
@@ -61,7 +62,7 @@ const Hero = () => {
             <div>
               <div className="font-sans text-3xl font-extrabold text-primary dark:text-sky-300">4-course</div>
               <div className="mt-1 text-sm text-foreground/70 dark:text-white/75">Write it Right documentation series</div>
-              <div className="mt-2"><CreditBadge courseLink="https://goldenthread.therapistresources.com" /></div>
+              <div className="mt-2"><CreditBadge courseLink={WIR_COURSE_LINKS.bundle} /></div>
             </div>
             <div>
               <div className="font-sans text-3xl font-extrabold text-cyan-700 dark:text-cyan-400">Bi-monthly</div>

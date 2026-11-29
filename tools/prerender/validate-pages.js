@@ -3,8 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
+import { WIR_COURSE_LINKS } from '../../src/lib/wirCourseLinks.js';
 
 const dist = path.resolve('dist');
+const wirCourses = [
+  ['bundle', 'Write it Right Bundle', '9.5 NBCC credit hours'],
+  ['foundations', 'Write it Right: The Golden Thread & Medical Necessity', '1 NBCC credit hour'],
+  ['soapNotes', 'Write it Right: SOAP Notes', '2.5 NBCC credit hours'],
+  ['treatmentPlanning', 'Write it Right: Treatment Planning', '1.5 NBCC credit hours'],
+  ['diagnosticAssessment', 'Write it Right: Diagnostic Assessment', '3.5 NBCC credit hours'],
+  ['discharge', 'Write it Right: Discharge & Treatment Summary', '2 NBCC credit hours'],
+];
 const pages = [
   ['/', 'index.html', ['Professional Resources', 'Caseload Calculator', 'Write it Right']],
   ['/courses', 'courses.html', ['Write it Right Bundle', 'Attract Your Ideal Client', '9.5 NBCC credit hours']],
@@ -27,8 +36,19 @@ for (const [route, file, content] of pages) {
   assert.ok(document.querySelector('footer').text.includes('ACEP No. 8223'));
   const links = document.querySelectorAll('main a[href]');
   assert.ok(links.length >= 2, `${route}: missing crawlable links`);
+  if (route === '/' || route === '/courses') {
+    for (const [key, title] of wirCourses) {
+      assert.ok(links.some(link => link.getAttribute('href') === WIR_COURSE_LINKS[key]), `${route}: missing portal link for ${title}`);
+    }
+  }
   if (route === '/courses') {
-    assert.ok(links.some(link => link.getAttribute('href') === 'https://foundations.therapistresources.com'));
+    for (const [key, title, credit] of wirCourses) {
+      const heading = document.querySelectorAll('main h3').find(item => item.text === title);
+      assert.ok(heading, `${route}: missing card for ${title}`);
+      const card = heading.parentNode;
+      assert.equal(card.querySelector('a[href]')?.getAttribute('href'), WIR_COURSE_LINKS[key], `${route}: wrong portal link for ${title}`);
+      assert.ok(card.querySelectorAll('span').some(item => item.text === credit), `${route}: missing credit badge for ${title}`);
+    }
     assert.ok(links.some(link => link.text.includes('Download Workbook') && link.getAttribute('href').includes('1_lnW1KFYhhN78Xl7hh0qk6vytT6XuJX7')));
   }
   console.log(`${route}: readable content, links, NBCC footer and metadata passed`);
