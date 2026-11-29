@@ -4,6 +4,7 @@ import { Clock, Brain, Heart, Users, ShieldAlert, Sparkles, MessageCircle, Baby,
 import { Button } from '@/components/ui/button';
 import { Helmet } from 'react-helmet';
 import CreditBadge from '@/components/CreditBadge';
+import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
 import FreeBadge from '@/components/FreeBadge';
 
 const courses = [{
@@ -13,7 +14,7 @@ const courses = [{
   level: "Save $41",
   icon: Layers,
   duration: "4 Courses",
-  enrollmentLink: "https://goldenthread.therapistresources.com",
+  enrollmentLink: WIR_COURSE_LINKS.bundle,
   cta: "Get the Bundle"
 }, {
   title: "Write it Right: The Golden Thread & Medical Necessity",
@@ -22,7 +23,7 @@ const courses = [{
   level: "Beginner",
   icon: Waypoints,
   duration: "1 Hour",
-  enrollmentLink: "https://foundations.therapistresources.com",
+  enrollmentLink: WIR_COURSE_LINKS.foundations,
   isFree: true
 }, {
   title: "Write it Right: SOAP Notes",
@@ -31,7 +32,7 @@ const courses = [{
   level: "Beginner",
   icon: BookOpen,
   duration: "2.5 Hours",
-  enrollmentLink: "https://soap.therapistresources.com"
+  enrollmentLink: WIR_COURSE_LINKS.soapNotes
 }, {
   title: "Write it Right: Treatment Planning",
   description: "Build treatment plans that are individualized, measurable, and audit-ready. Connect goals to interventions with confidence.",
@@ -39,7 +40,7 @@ const courses = [{
   level: "Beginner",
   icon: ClipboardList,
   duration: "1.5 Hours",
-  enrollmentLink: "https://tp.therapistresources.com"
+  enrollmentLink: WIR_COURSE_LINKS.treatmentPlanning
 }, {
   title: "Write it Right: Diagnostic Assessment",
   description: "Conduct and document thorough diagnostic assessments. From clinical interviews to differential diagnosis and written formulation.",
@@ -47,7 +48,7 @@ const courses = [{
   level: "Beginner",
   icon: FileSearch,
   duration: "3.5 Hours",
-  enrollmentLink: "https://da.therapistresources.com"
+  enrollmentLink: WIR_COURSE_LINKS.diagnosticAssessment
 }, {
   title: "Write it Right: Discharge & Treatment Summary",
   description: "Close cases with well-documented discharge and treatment summaries that communicate outcomes and support continuity of care.",
@@ -55,7 +56,7 @@ const courses = [{
   level: "Beginner",
   icon: FileText,
   duration: "2 Hours",
-  enrollmentLink: "https://discharge.therapistresources.com"
+  enrollmentLink: WIR_COURSE_LINKS.discharge
 }, {
   title: "Sleep Hygiene 101",
   description: "What is good sleep hygiene and how to do set up good sleep habits. Perfect for those wanting to know the science behind sleep.",

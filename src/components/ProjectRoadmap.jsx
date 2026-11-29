@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Clock, BookOpen, ClipboardList, FileSearch, FileText, Waypoints } from 'lucide-react';
 import CreditBadge from '@/components/CreditBadge';
+import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
 import FreeBadge from '@/components/FreeBadge';
 
 const milestones = [
@@ -11,7 +12,7 @@ const milestones = [
       'Establish the foundation of defensible documentation. Tie assessment, goals, and interventions into one continuous golden thread that demonstrates medical necessity.',
     icon: Waypoints,
     status: 'done',
-    link: 'https://foundations.therapistresources.com',
+    link: WIR_COURSE_LINKS.foundations,
     isFree: true,
     gradient: 'from-[#001C3F] to-[#1B5A7E]',
     glow: 'shadow-cyan-500/20',
@@ -22,7 +23,7 @@ const milestones = [
       'Master the art of writing effective SOAP notes. Clear, concise, and clinically sound documentation that saves you time.',
     icon: BookOpen,
     status: 'done',
-    link: 'https://soap.therapistresources.com',
+    link: WIR_COURSE_LINKS.soapNotes,
     gradient: 'from-[#1B5A7E] to-[#0E7490]',
     glow: 'shadow-cyan-500/20',
   },
@@ -32,7 +33,7 @@ const milestones = [
       'Build treatment plans that are individualized, measurable, and audit-ready. Connect goals to interventions with confidence.',
     icon: ClipboardList,
     status: 'done',
-    link: 'https://tp.therapistresources.com',
+    link: WIR_COURSE_LINKS.treatmentPlanning,
     gradient: 'from-[#0E7490] to-[#06B6D4]',
     glow: 'shadow-cyan-500/20',
   },
@@ -42,7 +43,7 @@ const milestones = [
       'Conduct and document thorough diagnostic assessments. From clinical interviews to differential diagnosis and written formulation.',
     icon: FileSearch,
     status: 'done',
-    link: 'https://da.therapistresources.com',
+    link: WIR_COURSE_LINKS.diagnosticAssessment,
     gradient: 'from-[#0276B5] to-[#05B4DD]',
     glow: 'shadow-cyan-500/20',
   },
@@ -52,7 +53,7 @@ const milestones = [
       'Close cases with well-documented discharge and treatment summaries that communicate outcomes and support continuity of care.',
     icon: FileText,
     status: 'done',
-    link: 'https://discharge.therapistresources.com',
+    link: WIR_COURSE_LINKS.discharge,
     gradient: 'from-[#64C5C9] to-[#9F90C9]',
     glow: 'shadow-cyan-500/20',
   },

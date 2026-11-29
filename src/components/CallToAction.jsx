@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import CreditBadge from '@/components/CreditBadge';
+import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
 
 const CallToAction = () => {
   const scrollToCourses = (event) => {
@@ -34,7 +35,7 @@ const CallToAction = () => {
               All four courses · Available now
             </span>
 
-            <div className="mt-3"><CreditBadge courseLink="https://goldenthread.therapistresources.com" onDark /></div>
+            <div className="mt-3"><CreditBadge courseLink={WIR_COURSE_LINKS.bundle} onDark /></div>
 
             <h2 className="mx-auto mt-5 max-w-3xl font-sans text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl">
               Complete the series. Document with confidence.
@@ -46,7 +47,7 @@ const CallToAction = () => {
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               <a
-                href="https://goldenthread.therapistresources.com"
+                href={WIR_COURSE_LINKS.bundle}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-bold text-[#001C3F] shadow-[0_12px_30px_-8px_rgba(6,182,212,0.6)] transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#001C3F]"
