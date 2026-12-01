@@ -29,12 +29,12 @@ const Hero = () => {
               Smart Tools
             </span>
             <span className="block bg-gradient-to-r from-primary via-cyan-600 to-cyan-400 bg-clip-text text-transparent dark:from-sky-300 dark:via-cyan-400 dark:to-teal-300">
-              for the Modern Therapist
+              for the Happy Therapist
             </span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground/80 dark:text-white/80">
-            Audit-ready documentation, ethics-first AI workflows, and clinical templates. Built by a clinician with 10+ years in private practice, for therapists who want their paperwork to hold up and their evenings back.
+            I make clinical templates, documentation tools, and courses for therapists. A clear example can help you finish a note or write a treatment plan with less second-guessing, so you have more of your evening to yourself.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
