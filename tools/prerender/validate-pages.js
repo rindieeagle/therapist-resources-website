@@ -44,8 +44,7 @@ for (const [route, file, content] of pages) {
   if (route === '/') {
     const signup = document.querySelector('#happy-therapist-signup');
     assert.equal(signup?.querySelector('h2')?.text, 'Join The Happy Therapist');
-    assert.ok(signup.text.includes('SOAP Note Self-Assessment Rubric'));
-    assert.equal(signup.querySelector('a[href]')?.getAttribute('href'), 'https://happytherapist.paperform.co/');
+    assert.ok(signup.querySelector('[data-paperform-id="happytherapist"]'), 'The homepage should embed the Happy Therapist Paperform');
     assert.equal(signup.querySelector('form'), null, 'The homepage should use the hosted Paperform, not the old Mailchimp embed');
     assert.ok(!html.includes('list-manage.com/subscribe/post'), 'The old Mailchimp signup action should not be on the homepage');
   }

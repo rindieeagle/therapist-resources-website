@@ -8,6 +8,15 @@ const Story = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    const src = 'https://paperform.co/__embed.min.js';
+    if (document.querySelector(`script[src="${src}"]`)) return;
+
+    const script = document.createElement('script');
+    script.src = src;
+    document.body.appendChild(script);
+  }, []);
+
+  useEffect(() => {
     const currentRef = sectionRef.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -90,35 +99,15 @@ const Story = () => {
             initial={{ opacity: 0 }}
             animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className="glass rounded-[2rem] shadow-2xl flex flex-col overflow-hidden"
+            className="glass rounded-[2rem] shadow-2xl overflow-hidden self-start scroll-mt-24"
           >
-            {/* Header section with background */}
-            <div 
-              className="relative p-6 sm:p-8 md:p-10 text-center"
-              style={{
-                background: 'linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("/laptop-bg.jpg")',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center'
-              }}
-            >
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 sm:mb-4">
-                Join The Happy Therapist
-              </h2>
-              <p className="text-white/90 text-sm sm:text-base md:text-lg mb-4 sm:mb-6 leading-relaxed">
-                I send this newsletter when I have something good to share with therapists.
-              </p>
-              <p className="text-lg sm:text-xl md:text-2xl font-bold text-white">
-                Get the free SOAP Note Self-Assessment Rubric when you sign up.
-              </p>
-            </div>
-
-            <div className="flex flex-1 items-center justify-center p-6 sm:p-8 md:p-10">
-              <a
-                href="https://happytherapist.paperform.co/"
-                className="w-full rounded-lg bg-primary px-8 py-4 text-center font-semibold text-primary-foreground shadow-lg transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                Sign up for The Happy Therapist
-              </a>
+            <h2 className="sr-only">Join The Happy Therapist</h2>
+            <div className="p-2 sm:p-4">
+              <div
+                data-paperform-id="happytherapist"
+                data-title="The Happy Therapist newsletter signup"
+                data-spinner="1"
+              />
             </div>
           </motion.div>
         </div>
