@@ -41,6 +41,14 @@ for (const [route, file, content] of pages) {
       assert.ok(links.some(link => link.getAttribute('href') === WIR_COURSE_LINKS[key]), `${route}: missing portal link for ${title}`);
     }
   }
+  if (route === '/') {
+    const signup = document.querySelector('#happy-therapist-signup');
+    assert.equal(signup?.querySelector('h2')?.text, 'Join The Happy Therapist');
+    assert.ok(signup.text.includes('SOAP Note Self-Assessment Rubric'));
+    assert.equal(signup.querySelector('a[href]')?.getAttribute('href'), 'https://happytherapist.paperform.co/');
+    assert.equal(signup.querySelector('form'), null, 'The homepage should use the hosted Paperform, not the old Mailchimp embed');
+    assert.ok(!html.includes('list-manage.com/subscribe/post'), 'The old Mailchimp signup action should not be on the homepage');
+  }
   if (route === '/courses') {
     for (const [key, title, credit] of wirCourses) {
       const heading = document.querySelectorAll('main h3').find(item => item.text === title);

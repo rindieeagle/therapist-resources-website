@@ -6,7 +6,6 @@ import { Quote } from 'lucide-react';
 const Story = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
-  const formRef = useRef(null);
 
   useEffect(() => {
     const currentRef = sectionRef.current;
@@ -28,17 +27,6 @@ const Story = () => {
         observer.unobserve(currentRef);
       }
     };
-  }, []);
-
-  // Load Mailchimp validation script
-  useEffect(() => {
-    if (formRef.current && !document.getElementById('mc-validate-script')) {
-      const script = document.createElement('script');
-      script.id = 'mc-validate-script';
-      script.src = '//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js';
-      script.async = true;
-      document.body.appendChild(script);
-    }
   }, []);
 
   return (
@@ -96,8 +84,9 @@ const Story = () => {
             </motion.p>
           </motion.div>
 
-          {/* Embedded Landing Page Block */}
+          {/* Newsletter signup */}
           <motion.div
+            id="happy-therapist-signup"
             initial={{ opacity: 0 }}
             animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.4, delay: 0.1 }}
@@ -113,82 +102,23 @@ const Story = () => {
               }}
             >
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 sm:mb-4">
-                Join the Modern Therapist
+                Join The Happy Therapist
               </h2>
               <p className="text-white/90 text-sm sm:text-base md:text-lg mb-4 sm:mb-6 leading-relaxed">
-                Bi-monthly field notes on AI, tech, and workflows that actually reduce your workload and generate income.
+                A newsletter for therapists with clinical resources and notes on using technology in practice.
               </p>
               <p className="text-lg sm:text-xl md:text-2xl font-bold text-white">
-                Get 5 free prompts for creating psychoeducational handouts for clients.
+                Get the free SOAP Note Self-Assessment Rubric when you sign up.
               </p>
             </div>
-            
-            {/* Form section */}
-            <div ref={formRef} id="mc_embed_shell" className="w-full p-6 sm:p-8 md:p-10">
-              <div id="mc_embed_signup" className="w-full">
-                <form
-                  action="https://reagleeagle.us4.list-manage.com/subscribe/post?u=6a56fdf5ad057aa9d119505c9&amp;id=ad2a6e89da&amp;f_id=005640e8f0"
-                  method="post"
-                  id="mc-embedded-subscribe-form"
-                  name="mc-embedded-subscribe-form"
-                  className="validate"
-                  target="_blank"
-                >
-                  <div id="mc_embed_signup_scroll" className="space-y-4">
-                    <div className="mc-field-group">
-                      <input
-                        type="text"
-                        name="FNAME"
-                        className="w-full px-4 py-4 rounded-lg bg-card border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                        id="mce-FNAME"
-                        placeholder="First Name"
-                      />
-                    </div>
-                    
-                    <div className="mc-field-group">
-                      <input
-                        type="text"
-                        name="LNAME"
-                        className="w-full px-4 py-4 rounded-lg bg-card border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                        id="mce-LNAME"
-                        placeholder="Last Name"
-                      />
-                    </div>
-                    
-                    <div className="mc-field-group">
-                      <input
-                        type="email"
-                        name="EMAIL"
-                        className="w-full px-4 py-4 rounded-lg bg-card border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                        id="mce-EMAIL"
-                        required
-                        placeholder="Email Address"
-                      />
-                    </div>
-                    
-                    <input type="hidden" name="tags" value="7148976" />
-                    
-                    <div id="mce-responses" className="clear">
-                      <div className="response text-red-400" id="mce-error-response" style={{ display: 'none' }}></div>
-                      <div className="response text-green-400" id="mce-success-response" style={{ display: 'none' }}></div>
-                    </div>
-                    
-                    <div aria-hidden="true" style={{ position: 'absolute', left: '-5000px' }}>
-                      <input type="text" name="b_6a56fdf5ad057aa9d119505c9_ad2a6e89da" tabIndex="-1" defaultValue="" />
-                    </div>
-                    
-                    <div className="clear pt-2">
-                      <input
-                        type="submit"
-                        name="subscribe"
-                        id="mc-embedded-subscribe"
-                        className="w-full px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-semibold shadow-lg transition-all duration-300 cursor-pointer"
-                        value="Send me the prompts"
-                      />
-                    </div>
-                  </div>
-                </form>
-              </div>
+
+            <div className="flex flex-1 items-center justify-center p-6 sm:p-8 md:p-10">
+              <a
+                href="https://happytherapist.paperform.co/"
+                className="w-full rounded-lg bg-primary px-8 py-4 text-center font-semibold text-primary-foreground shadow-lg transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                Sign up for The Happy Therapist
+              </a>
             </div>
           </motion.div>
         </div>

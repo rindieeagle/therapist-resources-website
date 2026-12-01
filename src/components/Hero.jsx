@@ -65,8 +65,8 @@ const Hero = () => {
               <div className="mt-2"><CreditBadge courseLink={WIR_COURSE_LINKS.bundle} /></div>
             </div>
             <div>
-              <div className="font-sans text-3xl font-extrabold text-cyan-700 dark:text-cyan-400">Bi-monthly</div>
-              <div className="mt-1 text-sm text-foreground/70 dark:text-white/75">The Modern Therapist newsletter</div>
+              <div className="font-sans text-3xl font-extrabold text-cyan-700 dark:text-cyan-400">Newsletter</div>
+              <div className="mt-1 text-sm text-foreground/70 dark:text-white/75">The Happy Therapist</div>
             </div>
           </div>
         </motion.div>
