@@ -105,8 +105,7 @@ const Story = () => {
                 Join The Happy Therapist
               </h2>
               <p className="text-white/90 text-sm sm:text-base md:text-lg mb-4 sm:mb-6 leading-relaxed">
-                In the newsletter, I share client handouts, clinical examples, and practical ways to use technology in your practice.
-                I’ll also let you know when I have a new course.
+                I send this newsletter when I have something good to share with therapists.
               </p>
               <p className="text-lg sm:text-xl md:text-2xl font-bold text-white">
                 Get the free SOAP Note Self-Assessment Rubric when you sign up.
