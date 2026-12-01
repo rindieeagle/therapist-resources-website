@@ -34,7 +34,7 @@ const Hero = () => {
           </h1>
 
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground/80 dark:text-white/80">
-            I make clinical templates, documentation tools, and courses for therapists. Clear examples and instructions show you what belongs in a note and how to build a treatment plan. It feels good to know what you’re doing.
+            I make tools and courses for therapists. You’ll find clear examples for clinical documentation, instructions for using technology in practice, and handouts you can use with clients. It feels good to know what you’re doing.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
