@@ -1,13 +1,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Clock, Brain, Heart, Users, ShieldAlert, Sparkles, MessageCircle, Baby, Waypoints, BookOpen, ClipboardList, FileSearch, FileText, Layers, Magnet } from 'lucide-react';
+import { Clock, Brain, Heart, Users, ShieldCheck, ShieldAlert, Sparkles, MessageCircle, Baby, Waypoints, BookOpen, ClipboardList, FileSearch, FileText, Layers, Magnet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Helmet } from 'react-helmet';
 import CreditBadge from '@/components/CreditBadge';
 import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
+import { HIPAA_2027_COURSE_LINK } from '@/lib/nbcc';
 import FreeBadge from '@/components/FreeBadge';
 
 const courses = [{
+  title: "2027 Annual HIPAA Training",
+  description: "A self-paced HIPAA refresher for therapists and practice staff. Work through records requests, a misdirected email, and a confidentiality question about using AI in supervision. The course includes a 2027 HIPAA checklist and a course summary you can submit to your licensing board for review.",
+  instructor: "Rindie Eagle, MA, LPCC",
+  level: "Home Study",
+  icon: ShieldCheck,
+  duration: "1.5 Hours",
+  enrollmentLink: HIPAA_2027_COURSE_LINK,
+  cta: "Enroll for $15"
+}, {
   title: "Write it Right Bundle",
   description: "Get all four Write it Right documentation courses (SOAP Notes, Treatment Planning, Diagnostic Assessment, and Discharge & Treatment Summary) in one bundle and save $41 versus buying them individually.",
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",

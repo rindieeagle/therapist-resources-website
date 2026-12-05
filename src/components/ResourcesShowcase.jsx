@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Users, Briefcase, GraduationCap, Zap } from 'lucide-react'; // Added GraduationCap and Zap
+import { HIPAA_2027_COURSE_LINK } from '@/lib/nbcc';
 import { Link } from 'react-router-dom'; // Import Link from react-router-dom
 
 const ResourcesShowcase = () => {
@@ -46,6 +47,7 @@ const ResourcesShowcase = () => {
         <>
           Ready-to-use courses designed for therapists. Includes:
           <ul className="list-disc list-inside mt-2 text-foreground/70">
+            <li><a className="underline underline-offset-2" href={HIPAA_2027_COURSE_LINK}>2027 Annual HIPAA Training</a></li>
             <li>Write it Right Clinical Documentation Training Series</li>
             <li>Motivation Course</li>
             <li>Sleep Hygiene 101 Course</li>
