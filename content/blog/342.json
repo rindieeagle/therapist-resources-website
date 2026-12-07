@@ -1,0 +1,147 @@
+{
+  "id": 342,
+  "slug": "hipaa-minimum-necessary-rule-therapists",
+  "status": "publish",
+  "date": "2026-12-07T09:00:00",
+  "date_gmt": "2026-12-07T14:00:00Z",
+  "modified": "2026-11-22T07:36:31",
+  "modified_gmt": "2026-11-22T12:36:31Z",
+  "link": "https://therapistresources.com/blog/hipaa-minimum-necessary-rule-therapists/",
+  "canonical_url": "https://therapistresources.com/blog/hipaa-minimum-necessary-rule-therapists/",
+  "wp_link": "https://blog.reagleeagle.com/hipaa-minimum-necessary-rule-therapists/",
+  "title": "The HIPAA Minimum Necessary Rule for Therapists: What It Requires",
+  "excerpt": "<p>The HIPAA minimum necessary rule for therapists asks a practice to limit PHI to what each purpose requires. This post covers who the standard applies to, how it works for staff access and disclosures, the entire-record rule, and the exceptions.</p>\n",
+  "content": "<h1>The HIPAA Minimum Necessary Rule for Therapists: What It Requires</h1>\n<p>The HIPAA minimum necessary rule requires a covered entity to make reasonable efforts to limit the protected health information it uses, discloses, or requests to what the purpose requires (45 CFR 164.502(b)). It does not apply to disclosures for treatment, uses and disclosures made to the client, uses and disclosures made under a signed authorization, disclosures to HHS, uses and disclosures required by law, or uses and disclosures required for compliance with HIPAA&#8217;s other requirements.</p>\n<p>The <strong>HIPAA minimum necessary rule</strong> applies to a covered entity, meaning a health plan, a clearinghouse, or a health care provider who transmits health information electronically in connection with a standard transaction such as an insurance claim (45 CFR 160.103). A therapist or group practice that bills insurance electronically is a covered entity. A vendor that handles PHI for the practice, such as a billing service, is a business associate, and the standard applies to it too.</p>\n<h2>How the minimum necessary standard works in a practice</h2>\n<ul>\n<li>Access inside the practice (45 CFR 164.514(d)(2)). The practice identifies which roles in its workforce need PHI to do their jobs, and which categories of PHI each role needs. It then makes reasonable efforts to limit each role to those categories. A biller works from client identifiers, service dates, and the CPT and diagnosis codes needed to submit a claim, and a scheduler works from the calendar and contact information. Neither role needs the content of a progress note.</li>\n<li>Routine, recurring disclosures (164.514(d)(3)(i)). For a disclosure the practice makes again and again, it sets a standing protocol that limits what is sent. A standard data set sent to a billing service each month, with identifiers, dates, codes, and fees and no clinical narrative, is a protocol of this kind.</li>\n<li>All other disclosures (164.514(d)(3)(ii)). The practice develops criteria for limiting what is released and reviews each request individually against those criteria.</li>\n<li>Requests the practice makes (164.514(d)(4)). When a practice asks a health plan or another covered entity for records for a purpose other than treatment, it limits the request to what the purpose requires. Requests by a provider for treatment are exempt.</li>\n</ul>\n<p>A practice may reasonably rely on a request from another covered entity as the minimum necessary for the stated purpose (164.514(d)(3)(iii)(B)). The post on <a href=\"https://therapistresources.com/blog/hipaa-records-requests-insurers-audits-therapists\">records requests from insurers and auditors</a> covers how that works.</p>\n<h2>The entire-record rule</h2>\n<p>Wherever the minimum necessary standard applies, a covered entity may not use, disclose, or request an entire medical record unless the entire record is specifically justified as the amount reasonably necessary for the purpose (164.514(d)(5)). I recommend writing that justification in the file, with the date and the purpose of the request, so the practice can show later that it existed.</p>\n<h2>Minimum necessary exceptions under HIPAA</h2>\n<p>The standard does not apply to these uses and disclosures (164.502(b)(2)):</p>\n<ul>\n<li>Disclosures to or requests by a health care provider for treatment. A therapist sharing information with a client&#8217;s psychiatrist or primary care provider is in this category.</li>\n<li>Uses and disclosures made to the client.</li>\n<li>Uses and disclosures made under a signed authorization.</li>\n<li>Disclosures to HHS for a compliance review or investigation.</li>\n<li>Uses and disclosures required by law.</li>\n<li>Uses and disclosures required for compliance with HIPAA&#8217;s other requirements, such as the data fields of a standard electronic claim.</li>\n</ul>\n<p>An exemption from the minimum necessary standard does not remove other limits. A signed authorization defines what may be released. Psychotherapy notes need their own authorization, with a few narrow exceptions. A state law that is more protective of client privacy still applies (45 CFR 160.203(b)).</p>\n<h2>Reasonable efforts under the HIPAA minimum necessary rule</h2>\n<p>HIPAA does not ask a practice to guarantee that no extra detail ever reaches anyone. HHS&#8217;s guidance on incidental uses and disclosures says an incidental disclosure is permissible when the covered entity has applied reasonable safeguards and the minimum necessary standard where it applies, and it says the Privacy Rule does not require structural changes such as soundproofing. Each covered entity decides which safeguards are reasonable for its own setting. The post on <a href=\"https://therapistresources.com/blog/hipaa-voicemail-review-replies-waiting-room\">everyday disclosures</a> applies this to voicemails, review replies, and front-desk conversations.</p>\n<h2>Questions therapists ask about the minimum necessary rule</h2>\n<p><strong>Does the minimum necessary rule apply when I talk with my client&#8217;s psychiatrist?</strong> No. Disclosures to or requests by a health care provider for treatment are exempt. State law can still call for client consent.</p>\n<p><strong>Does the minimum necessary rule apply to insurance claims?</strong> The data fields in a standard electronic claim are required for compliance with HIPAA&#8217;s transaction rules, so the exception for required disclosures applies to them. The narrative content of a progress note is not part of a claim.</p>\n<p><strong>Does the minimum necessary rule apply when a client asks for their own records?</strong> No. Uses and disclosures made to the individual are exempt, and the client&#8217;s request falls under the right of access instead. The <a href=\"https://therapistresources.com/blog/client-records-request-hipaa-right-of-access\">client records request post</a> covers that side, and the <a href=\"https://therapistresources.com/blog/hipaa-privacy-rule-update-therapists\">2026 Privacy Rule update</a> will shorten the response deadline from 30 to 15 calendar days, with compliance required by 07-19-2027.</p>\n<p>List every role in your practice, including you, any supervisees, a biller, and any contractor with access to client records, and write down the categories of record each one needs. Which role has access to more than its list?</p>\n",
+  "answer_block": "The HIPAA minimum necessary rule requires a covered entity to make reasonable efforts to limit the protected health information it uses, discloses, or requests to what the purpose requires (45 CFR 164.502(b)). It does not apply to disclosures for treatment, uses and disclosures made to the client, uses and disclosures made under a signed authorization, disclosures to HHS, uses and disclosures required by law, or uses and disclosures required for compliance with HIPAA's other requirements.",
+  "author": {
+    "id": "https://therapistresources.com/#rindie-eagle",
+    "name": "Rindie Eagle",
+    "credentials": "MA, LPCC",
+    "url": "https://therapistresources.com"
+  },
+  "byline": "Rindie Eagle, MA, LPCC",
+  "organization": {
+    "id": "https://therapistresources.com/#organization",
+    "name": "Therapist Resources",
+    "url": "https://therapistresources.com",
+    "logo": "https://therapistresources.com/logo.png",
+    "parentOrganization": "Encouragement Ink LLC",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Minnesota"
+      },
+      {
+        "@type": "Country",
+        "name": "United States"
+      }
+    ]
+  },
+  "featured": {
+    "source_url": "https://blog.reagleeagle.com/wp-content/uploads/2026/11/2026-12-07-hipaa-minimum-necessary-rule-therapists__hero-option-1.jpg",
+    "alt": "Manila folder pulled partway from a drawer, illustrating the HIPAA minimum necessary rule for therapists",
+    "width": 1600,
+    "height": 1073
+  },
+  "tags": [
+    {
+      "id": 24,
+      "name": "clinical documentation",
+      "slug": "clinical-documentation"
+    },
+    {
+      "id": 147,
+      "name": "hipaa",
+      "slug": "hipaa"
+    },
+    {
+      "id": 200,
+      "name": "minimum necessary",
+      "slug": "minimum-necessary"
+    },
+    {
+      "id": 197,
+      "name": "Privacy Rule",
+      "slug": "privacy-rule"
+    },
+    {
+      "id": 44,
+      "name": "private practice",
+      "slug": "private-practice"
+    },
+    {
+      "id": 201,
+      "name": "protected health information",
+      "slug": "protected-health-information"
+    },
+    {
+      "id": 202,
+      "name": "role-based access",
+      "slug": "role-based-access"
+    }
+  ],
+  "categories": [
+    5
+  ],
+  "related_links": [],
+  "faq": [
+    {
+      "q": "Does the minimum necessary rule apply when I talk with my client's psychiatrist?",
+      "a": "No. Disclosures to or requests by a health care provider for treatment are exempt from the minimum necessary standard. State law can still call for client consent."
+    },
+    {
+      "q": "Does the minimum necessary rule apply to insurance claims?",
+      "a": "The data fields in a standard electronic claim are required for compliance with HIPAA's transaction rules, so the exception for required disclosures applies to them. The narrative content of a progress note is not part of a claim."
+    },
+    {
+      "q": "Does the minimum necessary rule apply when a client asks for their own records?",
+      "a": "No. Uses and disclosures made to the individual are exempt from the standard, and the client's request falls under the right of access instead."
+    }
+  ],
+  "schema_type": [
+    "BlogPosting",
+    "FAQPage"
+  ],
+  "date_modified": "2026-11-22T00:00:00Z",
+  "sources": [
+    {
+      "title": "45 CFR 164.502(b), minimum necessary",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.502"
+    },
+    {
+      "title": "45 CFR 164.514(d), minimum necessary requirements",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.514"
+    },
+    {
+      "title": "45 CFR 160.103, definition of covered entity",
+      "url": "https://www.ecfr.gov/current/title-45/section-160.103"
+    },
+    {
+      "title": "HHS OCR, Incidental Uses and Disclosures (12-03-2002)",
+      "url": "https://www.hhs.gov/sites/default/files/ocr/privacy/hipaa/understanding/coveredentities/incidentalu&d.pdf"
+    },
+    {
+      "title": "45 CFR 160.203(b), preemption and more stringent state law",
+      "url": "https://www.ecfr.gov/current/title-45/section-160.203"
+    },
+    {
+      "title": "HHS, HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens, 91 FR 74848 (11-19-2026)",
+      "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce"
+    },
+    {
+      "title": "HHS OCR, Minimum Necessary Requirement",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html"
+    }
+  ],
+  "seo": {
+    "title": "HIPAA Minimum Necessary Rule for Therapists: What It Requires",
+    "metadesc": "The HIPAA minimum necessary rule for therapists: who it covers, how to limit access and disclosures, the entire-record rule, and the exceptions.",
+    "keyphrases": {
+      "focus": "HIPAA minimum necessary rule",
+      "secondary": [
+        "minimum necessary standard",
+        "minimum necessary exceptions"
+      ]
+    }
+  }
+}
