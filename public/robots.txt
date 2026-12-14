@@ -1,3 +1,48 @@
+# https://therapistresources.com
+# All crawlers share the same public pages and exclusions.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
 User-agent: *
 Allow: /
+Allow: /courses$
+Allow: /courses/$
+Allow: /web-apps$
+Allow: /web-apps/$
+Allow: /caseload-calculator/$
+Allow: /builder/$
+Allow: /wp-admin/admin-ajax.php
+Allow: /wp-content/uploads/
+
+# Administration, checkout and member pages
+Disallow: /wp-admin/
+Disallow: /admin/
+Disallow: /checkout$
+Disallow: /checkout?
+Disallow: /checkout/
+Disallow: /cart$
+Disallow: /cart?
+Disallow: /cart/
+Disallow: /account$
+Disallow: /account?
+Disallow: /account/
+Disallow: /my-account$
+Disallow: /my-account?
+Disallow: /my-account/
+Disallow: /orders$
+Disallow: /orders?
+Disallow: /orders/
+Disallow: /courses/learn$
+Disallow: /courses/learn?
+Disallow: /courses/learn/
+
+# Filtered and sorted results
+Disallow: /*?*filter=
+Disallow: /*?*sort=
+
+Sitemap: https://therapistresources.com/sitemap_index.xml
 Sitemap: https://therapistresources.com/sitemap.xml
+Sitemap: https://therapistresources.com/sitemap-courses.xml

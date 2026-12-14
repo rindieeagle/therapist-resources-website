@@ -10,6 +10,13 @@
   # Serve the prerendered pages at their existing URLs, with either slash form.
   RewriteRule ^courses/?$ /courses.html [L]
   RewriteRule ^web-apps/?$ /web-apps.html [L]
+  # Shortcuts to the tools listed on /web-apps.
+  RewriteRule ^caseload-calculator/?$ https://encourage.outgrow.us/caseloadcalc [R=302,L,QSD]
+  RewriteRule ^builder/?$ https://bdb.therapistresources.com/ [R=302,L,QSD]
+
+  # These member routes do not exist here. Keep them out of the homepage fallback.
+  RewriteRule ^(checkout|cart|account|my-account|orders|courses/learn)(/|$) - [R=404,L,NC]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
