@@ -1,0 +1,148 @@
+{
+  "id": 347,
+  "slug": "hipaa-records-requests-insurers-audits-therapists",
+  "status": "publish",
+  "date": "2026-12-21T09:00:00",
+  "date_gmt": "2026-12-21T14:00:00Z",
+  "modified": "2026-11-22T07:46:53",
+  "modified_gmt": "2026-11-22T12:46:53Z",
+  "link": "https://therapistresources.com/blog/hipaa-records-requests-insurers-audits-therapists/",
+  "canonical_url": "https://therapistresources.com/blog/hipaa-records-requests-insurers-audits-therapists/",
+  "wp_link": "https://blog.reagleeagle.com/hipaa-records-requests-insurers-audits-therapists/",
+  "title": "HIPAA Records Requests From Insurers, Attorneys, and Auditors: What a Therapist Can Send",
+  "excerpt": "<p>A HIPAA records request from an insurer, attorney, or auditor starts with one question: which permission applies. This post covers minimum necessary, reasonable reliance on a health plan&#8217;s request, psychotherapy notes, subpoenas, and what to record when records go out.</p>\n",
+  "content": "<h1>HIPAA Records Requests From Insurers, Attorneys, and Auditors: What a Therapist Can Send</h1>\n<p>A HIPAA records request from an insurer, attorney, or auditor starts with one question: which permission applies (treatment, payment or health care operations, a signed authorization, or legal process). The minimum necessary standard governs payment and operations requests but not authorizations or treatment disclosures, and psychotherapy notes need their own authorization with narrow exceptions.</p>\n<p>To respond to a <strong>HIPAA records request</strong>:</p>\n<ol>\n<li>Log the date the request arrived, who made it, and the purpose they state.</li>\n<li>Identify the permission that applies before anyone opens the chart.</li>\n<li>Apply the minimum necessary standard if the permission is one it governs.</li>\n<li>Separate psychotherapy notes from the rest of the record.</li>\n<li>Send the records and write down what went out.</li>\n</ol>\n<h2>Which permission applies to a HIPAA records request</h2>\n<ul>\n<li>Treatment. Another provider who is treating the client asks for information. The <a href=\"https://therapistresources.com/blog/hipaa-minimum-necessary-rule-therapists\">minimum necessary standard</a> does not apply to disclosures to or requests by a provider for treatment.</li>\n<li>Payment or health care operations. A health plan asks for records to review a claim or run an audit. The minimum necessary standard applies.</li>\n<li>A signed authorization. The client has authorized release to the requester, an attorney or a disability insurer, for example. The minimum necessary standard does not apply, and the wording of the authorization sets what may be released.</li>\n<li>Legal process. A court order, a subpoena, or a discovery request. Section 164.512(e) sets the conditions for each.</li>\n</ul>\n<h2>Relying on a health plan&#8217;s request</h2>\n<p>A practice may rely, if reliance is reasonable under the circumstances, on a request from another covered entity as the minimum necessary for the stated purpose (45 CFR 164.514(d)(3)(iii)(B)). A health plan is a covered entity, so this applies to a health plan&#8217;s request. The rule permits reliance and does not require it, so a request for a year of notes with no stated purpose is a reason to ask what the records are for.</p>\n<p>The entire-record rule in 164.514(d) still applies to what the practice discloses under this standard. A practice may not disclose an entire record unless the entire record is specifically justified as reasonably necessary for the purpose. A provider contract with a payer may also require the practice to produce records on request, so the contract is worth reading next to the HIPAA rules.</p>\n<h2>Psychotherapy notes vs progress notes</h2>\n<p>HIPAA defines psychotherapy notes as notes recorded by a mental health professional that document or analyze the contents of a counseling session and that are kept separate from the rest of the client&#8217;s record (45 CFR 164.501). The definition excludes:</p>\n<ul>\n<li>medication prescription and monitoring</li>\n<li>session start and stop times</li>\n<li>the modalities and frequencies of treatment</li>\n<li>results of clinical tests</li>\n<li>any summary of diagnosis, functional status, the treatment plan, symptoms, prognosis, and progress to date</li>\n</ul>\n<p>A progress note is part of the record and is released under whichever permission applies. Notes that are not kept separate from the rest of the record do not meet the definition of psychotherapy notes.</p>\n<p>A practice must obtain an authorization for any use or disclosure of psychotherapy notes (45 CFR 164.508(a)(2)). An authorization for psychotherapy notes may be combined only with another authorization for psychotherapy notes (164.508(b)(3)(ii)), so it is separate from an authorization covering the rest of the record. The exceptions are:</p>\n<ul>\n<li>use by the clinician who wrote the notes, for treatment</li>\n<li>use or disclosure in the practice&#8217;s own training programs, where students, trainees, or practitioners learn under supervision</li>\n<li>use or disclosure by the practice to defend itself in a legal action or other proceeding brought by the client</li>\n<li>disclosures required by the Secretary of HHS to determine compliance</li>\n<li>disclosures required by law</li>\n<li>disclosures for health oversight of the clinician who wrote the notes</li>\n<li>disclosures to a coroner or medical examiner</li>\n<li>uses or disclosures to avert a serious and imminent threat to health or safety</li>\n</ul>\n<h2>Subpoena for therapy records</h2>\n<p>A court order or an order of an administrative tribunal permits a practice to disclose only the PHI that the order expressly authorizes (45 CFR 164.512(e)(1)(i)). A subpoena or discovery request that comes without an order permits disclosure in any of these situations (164.512(e)(1)(ii) through (vi)):</p>\n<ul>\n<li>The requesting party gives the practice a written statement and documentation. They show a good-faith attempt to notify the client in writing, that the time to object has passed, and that no objections were filed or all were resolved.</li>\n<li>The requesting party gives the practice a written statement and documentation showing that the parties agreed to a qualified protective order, or that one was requested from the court.</li>\n<li>The practice itself makes reasonable efforts to notify the client, or to obtain a qualified protective order.</li>\n</ul>\n<p>State privilege law may add limits for therapy records (45 CFR 160.203(b)), and psychotherapy notes follow their own authorization rule, so a subpoena is a good time to call an attorney or the practice&#8217;s liability carrier.</p>\n<h2>What to record when records go out</h2>\n<p>The practice&#8217;s file for a release can hold:</p>\n<ul>\n<li>the date the request arrived and the date the records were sent</li>\n<li>who asked, and the purpose they stated</li>\n<li>the permission relied on (treatment, payment, operations, authorization, or legal process)</li>\n<li>what was sent, by date range and document type</li>\n<li>the justification, if the entire record was sent for payment or operations</li>\n<li>whether psychotherapy notes existed and whether they were included</li>\n</ul>\n<h2>Questions therapists ask about records requests</h2>\n<p><strong>Can a therapist send progress notes to an insurer that requests them for an audit?</strong> HIPAA permits disclosures for payment and health care operations, and the minimum necessary standard applies to them. Psychotherapy notes need a separate authorization.</p>\n<p><strong>Does a signed release let a therapist send the entire chart?</strong> The minimum necessary standard does not apply to a disclosure made under a valid authorization, so the authorization sets the scope. An authorization for psychotherapy notes may be combined only with another authorization for psychotherapy notes.</p>\n<p><strong>Is a subpoena enough to release therapy records?</strong> A court order permits disclosure of what the order expressly authorizes. A subpoena without a court order permits disclosure when the practice receives a written statement and documentation of a good-faith attempt to notify the client with no unresolved objections, or of a qualified protective order, or when the practice itself makes those efforts.</p>\n<p>Look at the last records request your practice answered and write down which permission applied. Could someone reading your log see why each page was sent?</p>\n",
+  "answer_block": "A HIPAA records request from an insurer, attorney, or auditor starts with one question: which permission applies (treatment, payment or health care operations, a signed authorization, or legal process). The minimum necessary standard governs payment and operations requests but not authorizations or treatment disclosures, and psychotherapy notes need their own authorization with narrow exceptions.",
+  "author": {
+    "id": "https://therapistresources.com/#rindie-eagle",
+    "name": "Rindie Eagle",
+    "credentials": "MA, LPCC",
+    "url": "https://therapistresources.com"
+  },
+  "byline": "Rindie Eagle, MA, LPCC",
+  "organization": {
+    "id": "https://therapistresources.com/#organization",
+    "name": "Therapist Resources",
+    "url": "https://therapistresources.com",
+    "logo": "https://therapistresources.com/logo.png",
+    "parentOrganization": "Encouragement Ink LLC",
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Minnesota"
+      },
+      {
+        "@type": "Country",
+        "name": "United States"
+      }
+    ]
+  },
+  "featured": {
+    "source_url": "https://blog.reagleeagle.com/wp-content/uploads/2026/11/2026-12-21-hipaa-records-requests-insurers-audits-therapists__hero-option-1.jpg",
+    "alt": "Three envelopes and a highlighted page illustrating how a therapist handles a HIPAA records request",
+    "width": 1600,
+    "height": 1073
+  },
+  "tags": [
+    {
+      "id": 24,
+      "name": "clinical documentation",
+      "slug": "clinical-documentation"
+    },
+    {
+      "id": 147,
+      "name": "hipaa",
+      "slug": "hipaa"
+    },
+    {
+      "id": 13,
+      "name": "insurance audit",
+      "slug": "insurance-audit"
+    },
+    {
+      "id": 200,
+      "name": "minimum necessary",
+      "slug": "minimum-necessary"
+    },
+    {
+      "id": 137,
+      "name": "progress notes",
+      "slug": "progress-notes"
+    },
+    {
+      "id": 208,
+      "name": "psychotherapy notes",
+      "slug": "psychotherapy-notes"
+    },
+    {
+      "id": 170,
+      "name": "records request",
+      "slug": "records-request"
+    },
+    {
+      "id": 209,
+      "name": "subpoena",
+      "slug": "subpoena"
+    }
+  ],
+  "categories": [
+    5
+  ],
+  "related_links": [],
+  "faq": [
+    {
+      "q": "Can a therapist send progress notes to an insurer that requests them for an audit?",
+      "a": "HIPAA permits disclosures for payment and health care operations, and the minimum necessary standard applies to them. Psychotherapy notes need a separate authorization."
+    },
+    {
+      "q": "Does a signed release let a therapist send the entire chart?",
+      "a": "The minimum necessary standard does not apply to a disclosure made under a valid authorization, so the authorization sets the scope. An authorization for psychotherapy notes may be combined only with another authorization for psychotherapy notes."
+    },
+    {
+      "q": "Is a subpoena enough to release therapy records?",
+      "a": "A court order permits disclosure of what the order expressly authorizes. A subpoena without a court order permits disclosure when the practice receives a written statement and documentation of a good-faith attempt to notify the client with no unresolved objections, or of a qualified protective order, or when the practice itself makes those efforts."
+    }
+  ],
+  "schema_type": [
+    "BlogPosting",
+    "FAQPage"
+  ],
+  "date_modified": "2026-11-22T00:00:00Z",
+  "sources": [
+    {
+      "title": "45 CFR 164.502(b), minimum necessary",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.502"
+    },
+    {
+      "title": "45 CFR 164.514(d), minimum necessary requirements, including reliance on a covered entity's request and the entire-record rule",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.514"
+    },
+    {
+      "title": "45 CFR 164.501, definition of psychotherapy notes",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.501"
+    },
+    {
+      "title": "45 CFR 164.508(a)(2) and (b)(3)(ii), authorization for psychotherapy notes",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.508"
+    },
+    {
+      "title": "45 CFR 164.512(e), disclosures for judicial and administrative proceedings",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.512"
+    },
+    {
+      "title": "45 CFR 160.203(b), preemption and more stringent state law",
+      "url": "https://www.ecfr.gov/current/title-45/section-160.203"
+    }
+  ],
+  "seo": {
+    "title": "HIPAA Records Request for Therapists: What You Can Send",
+    "metadesc": "A HIPAA records request starts with one question: which permission applies. Learn how minimum necessary, psychotherapy notes, and subpoenas change what you send.",
+    "keyphrases": {
+      "focus": "HIPAA records request",
+      "secondary": [
+        "psychotherapy notes vs progress notes",
+        "subpoena for therapy records"
+      ]
+    }
+  }
+}
