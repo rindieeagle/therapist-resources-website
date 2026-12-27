@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { premiumTopics } from '../../src/lib/freebies.js';
-import { buildPremium, premiumUrl } from './premium.js';
+import { buildPremium, premiumUrl, combineFolders } from './premium.js';
 
 const links = premiumTopics.flatMap(g => g.items.map(([name, id]) => ({ name, href: premiumUrl + '/' + id + '-slug' })));
 const sample = { name: 'New resource', href: premiumUrl + '/00000000-0000-4000-8000-000000000001-item' };
@@ -33,4 +33,17 @@ test('incomplete or unexpected indexes cannot replace the live list', () => {
     [...links, { ...sample, href: sample.href.replace('tr-premium', 'tr-freebies') }]]) {
     assert.throws(() => sync(items));
   }
+});
+
+test('check every published folder, including ones that only have placeholders', () => {
+  const folder = items => ({ href: items[0].href, count: items.length, sidebarCount: items.length, links: items });
+  const first = folder(links.slice(0, 2));
+  const second = folder(links.slice(2));
+  const placeholder = folder([{ ...sample, name: 'Coming soon' }]);
+  const index = combineFolders([first, second, placeholder]);
+  assert.deepEqual(buildPremium(premiumTopics, index), premiumTopics);
+  assert.throws(() => combineFolders([]));
+  assert.throws(() => combineFolders([first, { ...second, sidebarCount: 1 }]));
+  assert.throws(() => combineFolders([first, { ...second, links: second.links.slice(1) }]));
+  assert.throws(() => combineFolders([first, { ...second, href: first.href }]));
 });

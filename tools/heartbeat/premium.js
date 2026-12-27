@@ -5,6 +5,28 @@ const catalogId = '64957e07-5cb9-4474-814a-64c445890935';
 const documentSlug = /^([a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})(?:-[a-z0-9-]+)?$/;
 const paidTopic = 'Sold separately';
 
+export function premiumId(href) {
+  assert.ok(href.startsWith(premiumUrl + '/'), 'Wrong collection');
+  const id = href.slice(premiumUrl.length + 1).match(documentSlug)?.[1];
+  assert.ok(id, 'Invalid document link');
+  return id;
+}
+
+export function combineFolders(folders) {
+  assert.ok(folders.length, 'Missing Premium folders');
+  let count = 0;
+  const links = [];
+  for (const folder of folders) {
+    const first = premiumId(folder.href);
+    assert.ok(folder.count > 0 && folder.count === folder.sidebarCount &&
+      folder.count === folder.links.length, 'Incomplete Premium folder');
+    assert.ok(folder.links.some(link => premiumId(link.href) === first), 'Unexpected folder');
+    count += folder.count;
+    links.push(...folder.links);
+  }
+  return { count, links };
+}
+
 function newTopic(name) {
   if (/\btool\s*kits?\b/i.test(name)) return 'Toolkits';
   if (/documentation|audit|golden thread|progress note|soap\b/i.test(name)) return 'Clinical documentation';
@@ -20,8 +42,7 @@ export function buildPremium(previous, { count, links }) {
   const seen = new Set();
   const listed = new Set();
   for (const { href, name } of links) {
-    assert.ok(href.startsWith(premiumUrl + '/'), 'Wrong collection');
-    const id = href.slice(premiumUrl.length + 1).match(documentSlug)?.[1];
+    const id = premiumId(href);
     assert.ok(id && !seen.has(id), 'Invalid or duplicate document ID');
     seen.add(id);
     const title = name.replace(/^[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\s]+/u, '')
@@ -35,7 +56,7 @@ export function buildPremium(previous, { count, links }) {
     listed.add(id);
   }
   const removed = [...known.keys()].filter(id => !listed.has(id)).length;
-  assert.ok(listed.size && removed <= Math.max(1, Math.floor(known.size * 0.2)), 'Review large change to Premium membership list');
+  assert.ok(listed.size && removed <= Math.max(1, Math.floor(known.size * 0.2)), 'Review large change to Premium directory');
   // Keep existing resources in the same order when Heartbeat changes its sort order.
   const order = [...known.keys(), ...[...listed].filter(id => !known.has(id))];
   return [...groups].filter(([, items]) => items.length)
