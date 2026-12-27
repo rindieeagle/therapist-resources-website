@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import Story from '@/components/Story';
 import ResourcesShowcase from '@/components/ResourcesShowcase';
 import ProjectRoadmap from '@/components/ProjectRoadmap';
+import ResourceTimelines from '@/components/ResourceTimelines';
 import CallToAction from '@/components/CallToAction';
 
 const HomePage = () => {
@@ -14,6 +15,7 @@ const HomePage = () => {
       <ResourcesShowcase />
       <ProjectRoadmap />
       <CallToAction />
+      <ResourceTimelines />
     </>
   );
 };

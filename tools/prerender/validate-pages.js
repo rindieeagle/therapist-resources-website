@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
+import { HIPAA_2027_COURSE_LINK } from '../../src/lib/nbcc.js';
 import { WIR_COURSE_LINKS } from '../../src/lib/wirCourseLinks.js';
 
 const dist = path.resolve('dist');
@@ -49,6 +50,11 @@ for (const [route, file, content] of pages) {
     }
   }
   if (route === '/') {
+    assert.ok(!document.querySelector('main').text.includes('2026 Roadmap'));
+    const hipaa = document.querySelector(`#more-courses a[href="${HIPAA_2027_COURSE_LINK}"]`);
+    assert.ok(hipaa?.closest('li').text.includes('1.5 NBCC credit hours'), 'Check the HIPAA timeline link and credit');
+    const toolkit = document.querySelector('#toolkits a[href^="https://www.etsy.com/listing/4649150555/"]');
+    assert.ok(toolkit?.closest('li').text.includes('Prescription for Brain Health'), 'Check the toolkit listing');
     const signup = document.querySelector('#happy-therapist-signup');
     assert.equal(signup?.querySelector('h2')?.text, 'Join The Happy Therapist');
     assert.ok(signup.querySelector('[data-paperform-id="happytherapist"]'), 'The homepage should embed the Happy Therapist Paperform');

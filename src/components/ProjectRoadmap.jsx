@@ -93,9 +93,6 @@ const ProjectRoadmap = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide bg-primary/10 border border-border text-primary mb-4">
-            2026 Roadmap
-          </span>
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Write it Right
           </h2>
