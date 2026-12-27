@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Clinical documentation",
+    "items": [
+      ["Clinical Documentation Quick Sheets - Complete Set", "a7774443-ae96-4b20-a28a-6bb71984bcde"],
+      ["Clinical Documentation Audit Tool", "edc7bfe6-e19f-438b-9f13-1c6f3c00ea6d"],
+      ["Golden Thread Lifecycle Audit Checklist", "313565fd-b72f-48bc-b5c3-82527272809d"]
+    ]
+  },
+  {
+    "title": "Toolkits",
+    "items": [
+      ["THINK Toolkit", "7142f178-ad80-445b-af0a-ec0e8dadf568"],
+      ["Behavior Tree Toolkit", "322c9ed2-d21d-4279-a42e-bda02a6cab64"]
+    ]
+  },
+  {
+    "title": "Sold separately",
+    "items": [
+      ["Courses, Workbooks & Tools", "64957e07-5cb9-4474-814a-64c445890935"]
+    ]
+  }
+]

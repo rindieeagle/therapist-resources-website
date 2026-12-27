@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
-import { freebieTopics, joinPremiumUrl, libraryUrl } from '../../src/lib/freebies.js';
+import { freebieTopics, joinPremiumUrl, libraryUrl, memberUrl, premiumTopics } from '../../src/lib/freebies.js';
 import { HIPAA_2027_COURSE_LINK } from '../../src/lib/nbcc.js';
 import { WIR_COURSE_LINKS } from '../../src/lib/wirCourseLinks.js';
 
@@ -66,6 +66,26 @@ for (const [route, file, content] of pages) {
     assert.ok(items.length > 0 && new Set(items.map(([, slug]) => slug)).size === items.length);
     for (const [name, slug] of items) {
       assert.ok(freebieLinks.includes(libraryUrl + '/' + slug), 'Missing freebie link for ' + name);
+    }
+    const premium = library.querySelector('#premium-resources');
+    assert.ok(premium?.querySelector('#premium-search') && premium.querySelector(`a[href="${joinPremiumUrl}"]`));
+    const resources = premiumTopics.flatMap(topic => topic.items);
+    assert.ok(resources.length && new Set(resources.map(([, id]) => id)).size === resources.length);
+    assert.equal(premium.querySelectorAll('li a').length, resources.length);
+    for (const topic of premiumTopics) {
+      assert.deepEqual(Object.keys(topic).sort(), ['items', 'title']);
+      assert.ok(topic.items.length);
+      for (const entry of topic.items) {
+        assert.equal(entry.length, 2);
+        const [name, id] = entry;
+        assert.match(id, /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/);
+        for (const text of [name, topic.title]) {
+          assert.ok(text.trim() && text.length <= 250 && !/https?:|@|[<>]|^(draft|untitled|coming soon)\b/i.test(text));
+        }
+        const link = premium.querySelector(`a[href="${memberUrl}/${id}"]`);
+        assert.equal(link?.text.trim(), name);
+        if (id === '64957e07-5cb9-4474-814a-64c445890935') assert.equal(topic.title, 'Sold separately');
+      }
     }
     const signup = document.querySelector('#happy-therapist-signup');
     assert.equal(signup?.querySelector('h2')?.text, 'Join The Happy Therapist');
