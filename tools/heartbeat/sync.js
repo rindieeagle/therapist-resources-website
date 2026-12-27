@@ -19,8 +19,10 @@ async function readPublicList() {
     await list.waitFor({ timeout: 10000 });
     const entries = list.locator('li a[href]');
     await entries.nth(count - 1).waitFor({ state: 'attached', timeout: 10000 });
-    assert.equal(page.url().replace(/\/$/, ''), libraryUrl, 'Unexpected Heartbeat redirect');
     const links = await entries.evaluateAll(nodes => nodes.map(a => ({ href: a.href, name: a.innerText })));
+    // Heartbeat may select the first document after rendering the public sidebar.
+    const landing = page.url().replace(/\/$/, '');
+    assert.ok(landing === libraryUrl || links.some(link => link.href === landing), 'Unexpected Heartbeat redirect');
     return { count, links };
   } finally {
     await browser.close();
