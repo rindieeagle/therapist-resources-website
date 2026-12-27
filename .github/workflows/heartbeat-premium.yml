@@ -1,0 +1,59 @@
+name: Sync Heartbeat Premium
+on:
+  schedule:
+    - cron: '27,57 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Check the form, compare the directory, or publish changes
+        options: [form, compare, publish]
+        default: form
+
+concurrency:
+  group: heartbeat-premium
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PREMIUM_SYNC_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - name: Test directory rules
+        run: |
+          npm ci --prefix tools/heartbeat --ignore-scripts --no-audit --no-fund
+          node --test tools/heartbeat/premium.test.js
+      - name: Check published Premium resources
+        id: check
+        env:
+          FORM_CHECK: ${{ inputs.mode == 'form' }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.mode == 'publish' }}
+          PREMIUM_VISITOR_EMAIL: ${{ secrets.PREMIUM_VISITOR_EMAIL }}
+        run: |
+          node tools/heartbeat/sync-premium.js
+          if ! git diff --quiet -- src/lib/premium-directory.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate the website with the new directory
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Publish only the directory
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- src/lib/premium-directory.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update the Therapist Resources Premium directory'
+          git -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
