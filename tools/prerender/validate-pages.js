@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
+import { freebieTopics, joinPremiumUrl, libraryUrl } from '../../src/lib/freebies.js';
 import { HIPAA_2027_COURSE_LINK } from '../../src/lib/nbcc.js';
 import { WIR_COURSE_LINKS } from '../../src/lib/wirCourseLinks.js';
 
@@ -57,6 +58,15 @@ for (const [route, file, content] of pages) {
     assert.ok(shop?.text.includes('Toolkits'), 'Check the Toolkits card link to the Etsy shop');
     const toolkit = document.querySelector('#toolkits a[href^="https://www.etsy.com/listing/4649150555/"]');
     assert.ok(toolkit?.closest('li').text.includes('Prescription for Brain Health'), 'Check the toolkit listing');
+    const library = document.querySelector('#freebies');
+    const freebieLinks = library.querySelectorAll('a[href]').map(link => link.getAttribute('href'));
+    assert.ok(document.querySelector('a[href="#freebies"]') && freebieLinks.includes(libraryUrl));
+    assert.ok(freebieLinks.includes(joinPremiumUrl), 'Missing the free Premium invitation');
+    const items = freebieTopics.flatMap(topic => topic.items);
+    assert.ok(items.length >= 45 && new Set(items.map(([, slug]) => slug)).size === items.length);
+    for (const [name, slug] of items) {
+      assert.ok(freebieLinks.includes(libraryUrl + '/' + slug), 'Missing freebie link for ' + name);
+    }
     const signup = document.querySelector('#happy-therapist-signup');
     assert.equal(signup?.querySelector('h2')?.text, 'Join The Happy Therapist');
     assert.ok(signup.querySelector('[data-paperform-id="happytherapist"]'), 'The homepage should embed the Happy Therapist Paperform');

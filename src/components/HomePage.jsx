@@ -3,6 +3,7 @@ import React from 'react';
 import Hero from '@/components/Hero';
 import Story from '@/components/Story';
 import ResourcesShowcase from '@/components/ResourcesShowcase';
+import FreebieLibrary from '@/components/FreebieLibrary';
 import ProjectRoadmap from '@/components/ProjectRoadmap';
 import ResourceTimelines from '@/components/ResourceTimelines';
 import CallToAction from '@/components/CallToAction';
@@ -13,6 +14,7 @@ const HomePage = () => {
       <Hero />
       <Story />
       <ResourcesShowcase />
+      <FreebieLibrary />
       <ProjectRoadmap />
       <CallToAction />
       <ResourceTimelines />

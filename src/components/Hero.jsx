@@ -52,6 +52,9 @@ const Hero = () => {
             >
               View Courses
             </a>
+            <a href="#freebies" className="inline-flex min-h-11 items-center gap-2 px-3 font-bold text-primary underline-offset-4 hover:underline dark:text-cyan-200">
+              Freebies <span aria-hidden="true">↓</span>
+            </a>
             <a href="#group-training" className="inline-flex min-h-11 items-center gap-2 px-3 font-bold text-primary underline-offset-4 hover:underline dark:text-cyan-200">
               Group Practice Discounts <span aria-hidden="true">↓</span>
             </a>
