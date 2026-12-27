@@ -7,8 +7,12 @@
         "57297f89-03c1-4d5c-9abc-0b4308cc307d-clinical-documentation-audit-tool"
       ],
       [
-        "SOAP Note Self-Assessment Rubric",
-        "274ee005-677b-49d8-9dd2-43f06d33a169-soap-note-self-assessment-rubric"
+        "112 Intervention Verbs",
+        "0956fc17-c316-4ecf-8e8e-7d2b7b8a8d67-01-112-intervention-verbs"
+      ],
+      [
+        "112 Client Response Verbs",
+        "bafe4aa9-f61c-4419-a305-52fb98f99d3d-02-112-client-response-verbs"
       ],
       [
         "SOAP: What Goes Where",
@@ -19,20 +23,12 @@
         "3d129212-6950-4bc6-9e23-685dd3eab833-04-soap-session-worksheet"
       ],
       [
-        "112 Intervention Verbs",
-        "0956fc17-c316-4ecf-8e8e-7d2b7b8a8d67-01-112-intervention-verbs"
-      ],
-      [
-        "112 Client Response Verbs",
-        "bafe4aa9-f61c-4419-a305-52fb98f99d3d-02-112-client-response-verbs"
+        "Functional Impact",
+        "547f8459-79e8-4038-9060-e6de0563421d-05-functional-impact"
       ],
       [
         "Intervention Verbs by Modality",
         "1766280f-fdbc-4a58-aa60-051bd8ac4947-09-intervention-verbs-by-modality"
-      ],
-      [
-        "Functional Impact",
-        "547f8459-79e8-4038-9060-e6de0563421d-05-functional-impact"
       ],
       [
         "Medical Necessity Phrase Bank",
@@ -41,24 +37,16 @@
       [
         "Risk and Safety Documentation",
         "595259f8-9b0c-4543-85cd-859b5175821a-14-risk-and-safety-documentation"
+      ],
+      [
+        "SOAP Note Self-Assessment Rubric",
+        "274ee005-677b-49d8-9dd2-43f06d33a169-soap-note-self-assessment-rubric"
       ]
     ]
   },
   {
     "title": "Assessment, treatment planning and discharge",
     "items": [
-      [
-        "Diagnostic Assessment Elements",
-        "eaf82470-a774-4576-b19d-6ede7006d100-12-diagnostic-assessment-elements"
-      ],
-      [
-        "Mental Status Descriptors",
-        "fec5577b-587a-4684-8e65-403ad5814a64-10-mental-status-descriptors"
-      ],
-      [
-        "Mental Status Exam Worksheet",
-        "d9634b3b-8c14-4d4c-9a8c-28fc97eab8c2-11-mental-status-exam-worksheet"
-      ],
       [
         "Behavioral Definition Builder",
         "3fb9b8c3-fc89-4fe6-8a8b-d6f21e78c657-behavioral-definition-builder"
@@ -74,6 +62,18 @@
       [
         "Treatment Plan Worksheet",
         "6b94e747-b85a-4fb5-995d-26f7cb7adf88-08-treatment-plan-worksheet"
+      ],
+      [
+        "Mental Status Descriptors",
+        "fec5577b-587a-4684-8e65-403ad5814a64-10-mental-status-descriptors"
+      ],
+      [
+        "Mental Status Exam Worksheet",
+        "d9634b3b-8c14-4d4c-9a8c-28fc97eab8c2-11-mental-status-exam-worksheet"
+      ],
+      [
+        "Diagnostic Assessment Elements",
+        "eaf82470-a774-4576-b19d-6ede7006d100-12-diagnostic-assessment-elements"
       ],
       [
         "Treatment Summary Elements",
@@ -97,20 +97,16 @@
     "title": "Stress, the nervous system and DBT",
     "items": [
       [
-        "Stress at a Glance",
-        "157e9668-fed6-4702-9609-ece9d24e7afa-stress-at-a-glance"
-      ],
-      [
-        "How stress changes your brain",
-        "6529d0a0-604b-4eae-b95a-2cd8fa4c0379-how-stress-changes-your-brain"
+        "15 Quick Nervous System Resets",
+        "869b5ceb-ef90-4f9c-9daf-c49cee871f18-15-quick-nervous-system-resets"
       ],
       [
         "Nervous System Check-In",
         "ca262f38-f555-4069-86f5-e5e75c9d82f5-nervous-system-check-in"
       ],
       [
-        "15 Quick Nervous System Resets",
-        "869b5ceb-ef90-4f9c-9daf-c49cee871f18-15-quick-nervous-system-resets"
+        "Stress at a Glance",
+        "157e9668-fed6-4702-9609-ece9d24e7afa-stress-at-a-glance"
       ],
       [
         "Starting an Upward Spiral",
@@ -119,6 +115,10 @@
       [
         "DBT Cheat Sheet",
         "90bebb84-f96c-4d8e-9757-9c474cfeced3-dbt-cheat-sheet"
+      ],
+      [
+        "How stress changes your brain",
+        "6529d0a0-604b-4eae-b95a-2cd8fa4c0379-how-stress-changes-your-brain"
       ]
     ]
   },
@@ -179,28 +179,28 @@
     "title": "Practice paperwork, HIPAA and AI",
     "items": [
       [
-        "New Year Client Paperwork Tracker",
-        "d09e5825-fdb2-4c07-86f6-2b018789bf04-new-year-client-paperwork-tracker"
-      ],
-      [
-        "Your 2027 HIPAA Action Checklist",
-        "590f0662-ffc2-4dbd-932b-418252709e9c-your-2027-hipaa-action-checklist"
-      ],
-      [
-        "ICD-10-CM Updates for Outpatient Mental Health | FY 2027",
-        "c4b8af7b-96ae-424f-a6d2-a78ae3ecc264-icd-10-cm-updates-for-outpatient-mental-health-fy-2027"
-      ],
-      [
-        "5 Ways Insurers Use AI",
-        "d366f17d-4798-4744-ad88-de226c0e28e6-5-ways-insurers-use-ai"
-      ],
-      [
         "ChatGPT for Clinicians Setup Guide",
         "c9cb14b2-1a81-4c3d-be6c-ab2f4c02b7d4-chatgpt-for-clinicians-setup-guide"
       ],
       [
         "5 AI Prompts for Psychoeducation Handouts",
         "575ba7cc-c71d-452e-87ff-9ba6c4499206-5-ai-prompts-for-psychoeducation-handouts"
+      ],
+      [
+        "ICD-10-CM Updates for Outpatient Mental Health | FY 2027",
+        "c4b8af7b-96ae-424f-a6d2-a78ae3ecc264-icd-10-cm-updates-for-outpatient-mental-health-fy-2027"
+      ],
+      [
+        "Your 2027 HIPAA Action Checklist",
+        "590f0662-ffc2-4dbd-932b-418252709e9c-your-2027-hipaa-action-checklist"
+      ],
+      [
+        "5 Ways Insurers Use AI",
+        "d366f17d-4798-4744-ad88-de226c0e28e6-5-ways-insurers-use-ai"
+      ],
+      [
+        "New Year Client Paperwork Tracker",
+        "d09e5825-fdb2-4c07-86f6-2b018789bf04-new-year-client-paperwork-tracker"
       ]
     ]
   }
