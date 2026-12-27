@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import GroupPracticeTraining from '@/components/GroupPracticeTraining';
 import CreditBadge from '@/components/CreditBadge';
 import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
 
@@ -75,8 +74,6 @@ const Hero = () => {
           </div>
         </motion.div>
       </section>
-
-      <GroupPracticeTraining />
 
       <section className="min-h-screen flex items-center justify-center py-20 px-4 relative">
         {/* Animated background gradient */}

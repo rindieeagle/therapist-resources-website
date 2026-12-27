@@ -37,7 +37,8 @@ for (const [route, file, content] of pages) {
   const links = document.querySelectorAll('main a[href]');
   assert.ok(links.length >= 2, `${route}: missing crawlable links`);
   if (route === '/' || route === '/courses') {
-    const group = document.querySelector('#group-training');
+    assert.equal(document.querySelectorAll('#group-training').length, 1, `${route}: expected one group training offer`);
+    const group = document.querySelector(route === '/' ? '#resources #group-training' : 'section#group-training');
     assert.ok(group?.text.includes('3 seats'), `${route}: missing group discount`);
     const groupLinks = group.querySelectorAll('a[href]').map(link => link.getAttribute('href'));
     for (const destination of ['/', '/documentation-training', '/hipaa-training', '/sample?sample=1']) {

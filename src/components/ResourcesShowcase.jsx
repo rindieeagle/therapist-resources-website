@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Users, Briefcase, GraduationCap, Zap } from 'lucide-react'; // Added GraduationCap and Zap
+import { GraduationCap, Users, Zap } from 'lucide-react';
 import { HIPAA_2027_COURSE_LINK } from '@/lib/nbcc';
-import { Link } from 'react-router-dom'; // Import Link from react-router-dom
+import { Link } from 'react-router-dom';
+
+const dashboard = 'https://dashboard.therapistresources.com';
 
 const ResourcesShowcase = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -74,6 +76,39 @@ const ResourcesShowcase = () => {
       ),
       gradient: 'from-teal-500 to-primary',
       link: '/web-apps'
+    },
+    {
+      id: 'group-training',
+      icon: Users,
+      title: 'Group Practice Training Dashboard',
+      description: (
+        <>
+          <p>Group discounts start at <strong>3 seats</strong> for the same course or bundle. You save even more at 20 seats.</p>
+          <div className="my-4">
+            <p className="mb-1 text-sm font-bold text-foreground">Savings per person for 3 to 19 seats</p>
+            <ul className="space-y-1">
+              <li className="flex justify-between gap-2">
+                <a className="underline underline-offset-2" href={dashboard + '/documentation-training'}>SOAP Notes</a>
+                <strong>$12</strong>
+              </li>
+              <li className="flex justify-between gap-2">
+                <a className="underline underline-offset-2" href={dashboard + '/documentation-training'}>Write it Right Bundle</a>
+                <strong>$47</strong>
+              </li>
+              <li className="flex justify-between gap-2">
+                <a className="underline underline-offset-2" href={dashboard + '/hipaa-training'}>Annual HIPAA Training</a>
+                <strong>$5</strong>
+              </li>
+            </ul>
+          </div>
+          <p>You can see who’s registered and who’s completed each course.{' '}
+            <a className="underline underline-offset-2" href={dashboard + '/sample?sample=1'}>See a sample dashboard</a>.
+          </p>
+        </>
+      ),
+      gradient: 'from-cyan-500 to-primary',
+      link: dashboard + '/',
+      action: 'View group training'
     }
   ];
 
@@ -94,20 +129,21 @@ const ResourcesShowcase = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
           {resources.map((resource, index) => {
             const Icon = resource.icon;
-            // Determine if the item should be a Link or a div
-            const Wrapper = resource.link && resource.link !== '#' ? Link : 'div';
-            const wrapperProps = resource.link && resource.link !== '#' ? { to: resource.link } : {};
+            const external = resource.link.startsWith('https://');
+            const Wrapper = external ? 'a' : Link;
+            const wrapperProps = external ? { href: resource.link } : { to: resource.link };
 
             return (
               <motion.div
                 key={resource.title}
+                id={resource.id}
                 initial={{ opacity: 0 }}
                 animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="glass shadow-2xl rounded-3xl p-8 hover:bg-accent hover:border-border hover:scale-[1.02] transition-all duration-200 group"
+                className="glass flex min-w-0 scroll-mt-24 flex-col rounded-3xl p-6 shadow-2xl transition-all duration-200 hover:scale-[1.02] hover:border-border hover:bg-accent group md:last:col-span-2 xl:last:col-span-1 xl:p-8"
               >
                 <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${resource.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <Icon className="w-8 h-8 text-primary-foreground" />
@@ -117,7 +153,7 @@ const ResourcesShowcase = () => {
                   {resource.title}
                 </h3>
 
-                <div className="text-foreground/80 leading-relaxed min-h-[120px]">
+                <div className="text-foreground/80 leading-relaxed flex-1">
                   {resource.description}
                 </div>
 
@@ -129,7 +165,7 @@ const ResourcesShowcase = () => {
                     whileHover={{ x: 5 }}
                     className="inline-flex items-center text-primary font-semibold group-hover:text-primary/80 transition-colors duration-300"
                   >
-                    Learn More →
+                    {resource.action || 'Learn More'} →
                   </motion.div>
                 </Wrapper>
               </motion.div>
