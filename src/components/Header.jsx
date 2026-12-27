@@ -12,10 +12,12 @@ const Header = () => {
   const location = useLocation();
   const { theme } = useTheme();
 
-  // Scroll to top on route change
+  // Preserve section links when the page first loads or the route changes.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    const section = document.getElementById(location.hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
 
   // NOTE: structural changes to this header must be mirrored in
   // tools/blog/templates/chrome.js (the static blog pages' chrome).
