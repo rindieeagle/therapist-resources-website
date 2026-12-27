@@ -53,6 +53,8 @@ for (const [route, file, content] of pages) {
     assert.ok(!document.querySelector('main').text.includes('2026 Roadmap'));
     const hipaa = document.querySelector(`#more-courses a[href="${HIPAA_2027_COURSE_LINK}"]`);
     assert.ok(hipaa?.closest('li').text.includes('1.5 NBCC credit hours'), 'Check the HIPAA timeline link and credit');
+    const shop = document.querySelector('#resources a[href="https://www.etsy.com/shop/Resources4Therapists"]');
+    assert.ok(shop?.text.includes('Toolkits'), 'Check the Toolkits card link to the Etsy shop');
     const toolkit = document.querySelector('#toolkits a[href^="https://www.etsy.com/listing/4649150555/"]');
     assert.ok(toolkit?.closest('li').text.includes('Prescription for Brain Health'), 'Check the toolkit listing');
     const signup = document.querySelector('#happy-therapist-signup');

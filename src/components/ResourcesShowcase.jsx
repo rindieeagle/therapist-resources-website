@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Users, Zap } from 'lucide-react';
+import { FolderOpen, GraduationCap, Users, Zap } from 'lucide-react';
 import { HIPAA_2027_COURSE_LINK } from '@/lib/nbcc';
 import { Link } from 'react-router-dom';
 
@@ -109,6 +109,23 @@ const ResourcesShowcase = () => {
       gradient: 'from-cyan-500 to-primary',
       link: dashboard + '/',
       action: 'View group training'
+    },
+    {
+      icon: FolderOpen,
+      title: 'Toolkits',
+      description: (
+        <>
+          <p>My Etsy shop has printable handouts and worksheets to use with clients, along with templates for your clinical documentation.</p>
+          <ul className="mt-3 list-outside list-disc space-y-2 pl-5">
+            <li><strong>Prescription for Brain Health</strong> includes a therapist guide and 18 client pages on movement, eating habits, screen time and sleep.</li>
+            <li>The <strong>documentation template bundle</strong> includes a SOAP note, treatment plan, diagnostic assessment, discharge summary and audit checklist.</li>
+          </ul>
+        </>
+      ),
+      gradient: 'from-[#1B5A7E] to-[#9F90C9]',
+      link: 'https://www.etsy.com/shop/Resources4Therapists',
+      action: 'Shop Toolkits on Etsy',
+      wholeCardLink: true
     }
   ];
 
@@ -129,7 +146,7 @@ const ResourcesShowcase = () => {
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+        <div className="grid gap-6 md:grid-cols-2 xl:gap-8">
           {resources.map((resource, index) => {
             const Icon = resource.icon;
             const external = resource.link.startsWith('https://');
@@ -143,7 +160,7 @@ const ResourcesShowcase = () => {
                 initial={{ opacity: 0 }}
                 animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="glass flex min-w-0 scroll-mt-24 flex-col rounded-3xl p-6 shadow-2xl transition-all duration-200 hover:scale-[1.02] hover:border-border hover:bg-accent group md:last:col-span-2 xl:last:col-span-1 xl:p-8"
+                className="glass relative flex min-w-0 scroll-mt-24 flex-col rounded-3xl p-6 shadow-2xl transition-all duration-200 hover:scale-[1.02] hover:border-border hover:bg-accent group xl:p-8"
               >
                 <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${resource.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <Icon className="w-8 h-8 text-primary-foreground" />
@@ -159,7 +176,9 @@ const ResourcesShowcase = () => {
 
                 <Wrapper
                   {...wrapperProps}
-                  className="block mt-6" // Use block to contain the motion.div
+                  className={resource.wholeCardLink
+                    ? 'mt-6 block after:absolute after:inset-0 after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-ring'
+                    : 'mt-6 block'}
                 >
                   <motion.div
                     whileHover={{ x: 5 }}
