@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import GroupPracticeTraining from '@/components/GroupPracticeTraining';
 import CreditBadge from '@/components/CreditBadge';
 import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
 
@@ -52,6 +53,9 @@ const Hero = () => {
             >
               View Courses
             </a>
+            <a href="#group-training" className="inline-flex min-h-11 items-center gap-2 px-3 font-bold text-primary underline-offset-4 hover:underline dark:text-cyan-200">
+              Group Practice Discounts <span aria-hidden="true">↓</span>
+            </a>
           </div>
 
           <div className="mt-9 grid gap-5 border-t border-border pt-5 sm:grid-cols-3 dark:border-white/10">
@@ -71,6 +75,8 @@ const Hero = () => {
           </div>
         </motion.div>
       </section>
+
+      <GroupPracticeTraining />
 
       <section className="min-h-screen flex items-center justify-center py-20 px-4 relative">
         {/* Animated background gradient */}

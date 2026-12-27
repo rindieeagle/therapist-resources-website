@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Helmet } from 'react-helmet';
+import GroupPracticeTraining from '@/components/GroupPracticeTraining';
 import CreditBadge from '@/components/CreditBadge';
 import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
 import { HIPAA_2027_COURSE_LINK } from '@/lib/nbcc';
@@ -191,7 +192,7 @@ const CoursesPage = () => {
 
     <div className="min-h-screen pt-20 pb-20 px-4">
       {/* Hero Section */}
-      <div className="relative rounded-3xl overflow-hidden mb-16 h-[40vh] min-h-[400px]">
+      <div className="relative rounded-3xl overflow-hidden h-[40vh] min-h-[400px]">
         <img src="/rainbowbrain.png" alt="Professional Courses" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/80 to-primary/40 backdrop-blur-sm flex items-center justify-center">
           <div className="text-center p-6 max-w-3xl">
@@ -217,6 +218,8 @@ const CoursesPage = () => {
           </div>
         </div>
       </div>
+
+      <GroupPracticeTraining />
 
       {/* Courses Grid */}
       <div className="container mx-auto max-w-6xl">

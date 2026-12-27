@@ -37,6 +37,12 @@ for (const [route, file, content] of pages) {
   const links = document.querySelectorAll('main a[href]');
   assert.ok(links.length >= 2, `${route}: missing crawlable links`);
   if (route === '/' || route === '/courses') {
+    const group = document.querySelector('#group-training');
+    assert.ok(group?.text.includes('3 seats'), `${route}: missing group discount`);
+    const groupLinks = group.querySelectorAll('a[href]').map(link => link.getAttribute('href'));
+    for (const destination of ['/', '/documentation-training', '/hipaa-training', '/sample?sample=1']) {
+      assert.ok(groupLinks.includes('https://dashboard.therapistresources.com' + destination), `${route}: missing group training link to ${destination}`);
+    }
     for (const [key, title] of wirCourses) {
       assert.ok(links.some(link => link.getAttribute('href') === WIR_COURSE_LINKS[key]), `${route}: missing portal link for ${title}`);
     }
