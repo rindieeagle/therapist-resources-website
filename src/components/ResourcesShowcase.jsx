@@ -116,7 +116,13 @@ const ResourcesShowcase = () => {
       title: 'Toolkits',
       description: (
         <>
-          <p>My Etsy shop has printable handouts and worksheets to use with clients, along with templates for your clinical documentation.</p>
+          <p>
+            <a className="relative z-10 underline underline-offset-2" href="#etsy-products"
+              onClick={() => document.getElementById('etsy-products')?.setAttribute('open', '')}>
+              Browse my Etsy resources by topic
+            </a>{' '}
+            for client handouts, therapy workbooks and documentation templates.
+          </p>
           <ul className="mt-3 list-outside list-disc space-y-2 pl-5">
             <li><strong>Prescription for Brain Health</strong> includes a therapist guide and 18 client pages on movement, eating habits, screen time and sleep.</li>
             <li>The <strong>documentation template bundle</strong> includes a SOAP note, treatment plan, diagnostic assessment, discharge summary and audit checklist.</li>

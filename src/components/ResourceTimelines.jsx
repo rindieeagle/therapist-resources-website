@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Brain, ShieldCheck } from 'lucide-react';
+import EtsyProducts from '@/components/EtsyProducts';
 import CreditBadge from '@/components/CreditBadge';
 import { HIPAA_2027_COURSE_LINK } from '@/lib/nbcc';
 
@@ -24,7 +25,7 @@ const toolkits = [
   },
 ];
 
-function Timeline({ id, title, items, gradient, marker, showCredit = false }) {
+function Timeline({ id, title, items, gradient, marker, showCredit = false, children }) {
   return (
     <section id={id} aria-labelledby={id + '-heading'} className="flex min-w-0 scroll-mt-24 flex-col">
       <h2 id={id + '-heading'} className="mb-8 text-center text-3xl font-bold text-foreground lg:text-4xl">
@@ -50,17 +51,20 @@ function Timeline({ id, title, items, gradient, marker, showCredit = false }) {
           </li>
         ))}
       </ol>
+      {children}
     </section>
   );
 }
 
 export default function ResourceTimelines() {
   return (
-    <div className={`relative mx-auto grid max-w-6xl gap-14 px-6 pb-20 md:grid-cols-2 md:gap-10 ${courses.length !== toolkits.length ? 'items-start' : ''}`}>
+    <div className={`relative mx-auto grid max-w-6xl gap-14 px-6 pb-20 md:grid-cols-2 md:gap-10 has-[details[open]]:items-start ${courses.length !== toolkits.length ? 'items-start' : ''}`}>
       <Timeline id="more-courses" title="More Courses" items={courses} showCredit
         gradient="from-[#1B5A7E] to-[#06B6D4]" marker="border-cyan-500 bg-white" />
       <Timeline id="toolkits" title="Toolkits" items={toolkits}
-        gradient="from-[#0E7490] to-[#9F90C9]" marker="border-[#9F90C9] bg-white" />
+        gradient="from-[#0E7490] to-[#9F90C9]" marker="border-[#9F90C9] bg-white">
+        <EtsyProducts />
+      </Timeline>
     </div>
   );
 }

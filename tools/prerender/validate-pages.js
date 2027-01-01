@@ -5,6 +5,7 @@ import path from 'node:path';
 import { parse } from 'node-html-parser';
 import { freebieTopics, joinPremiumUrl, libraryUrl, memberUrl, premiumTopics } from '../../src/lib/freebies.js';
 import { HIPAA_2027_COURSE_LINK, NBCC_CREDIT_HOURS } from '../../src/lib/nbcc.js';
+import { etsyTopics } from '../../src/lib/shop.js';
 import { WIR_COURSE_LINKS } from '../../src/lib/wirCourseLinks.js';
 
 const dist = path.resolve('dist');
@@ -70,6 +71,20 @@ for (const [route, file, content] of pages) {
     assert.ok(shop?.text.includes('Toolkits'), 'Check the Toolkits card link to the Etsy shop');
     const toolkit = document.querySelector('#toolkits a[href^="https://www.etsy.com/listing/4649150555/"]');
     assert.ok(toolkit?.closest('li').text.includes('Prescription for Brain Health'), 'Check the toolkit listing');
+    const products = etsyTopics.flatMap(topic => topic.items);
+    const ids = new Set(['4649150555']);
+    assert.ok(document.querySelector('#resources a[href="#etsy-products"]'));
+    const directory = document.querySelector('#toolkits details#etsy-products');
+    assert.ok(directory.querySelector('summary').text.includes(String(products.length)));
+    for (const { name, href } of products) {
+      const { origin, pathname } = new URL(href);
+      assert.equal(origin, 'https://www.etsy.com');
+      assert.match(pathname, /^\/listing\/\d+\/[a-z0-9-]+$/);
+      const id = pathname.split('/')[2];
+      assert.ok(!ids.has(id), 'Duplicate Etsy listing ' + id);
+      ids.add(id);
+      assert.equal(directory.querySelector(`a[href="${href}"]`)?.text.trim(), name);
+    }
     const library = document.querySelector('#freebies');
     const freebieLinks = library.querySelectorAll('a[href]').map(link => link.getAttribute('href'));
     assert.ok(document.querySelector('a[href="#freebies"]') && freebieLinks.includes(libraryUrl));
