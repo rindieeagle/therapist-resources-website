@@ -8,7 +8,7 @@ import { Helmet } from 'react-helmet';
 const apps = [
   {
     title: "Caseload Calculator",
-    description: "Calculate your ideal caseload based on your income goals, business expenses, and desired work-life balance. Stop guessing and start planning for a sustainable practice.",
+    description: "Estimate how many sessions you need each week based on your income goal and practice expenses.",
     icon: Calculator,
     gradient: "from-primary via-sky-500 to-primary",
     buttonText: "Launch Calculator",
@@ -17,7 +17,7 @@ const apps = [
   {
     title: "Behavioral Definition Builder",
     cardVariant: 0,
-    description: "Create clear, objective operational definitions for target behaviors. Essential for functional behavior assessments and treatment planning documentation.",
+    description: "Describe symptoms in terms of what a client does, how often it happens and how it affects daily life. Try it free for generalized anxiety disorder and major depressive disorder. Access to 20+ diagnoses costs $9.99 once.",
     icon: Puzzle,
     gradient: "from-primary via-teal-500 to-emerald-500",
     buttonText: "Build Definition",
@@ -61,8 +61,8 @@ const WebAppsPage = () => {
   return (
     <>
       <Helmet>
-        <title>Web Apps & Tools | Rindie Eagle</title>
-        <meta name="description" content="Interactive clinical tools and web applications for therapists. Streamline your practice with our Caseload Calculator and Behavioral Definition Builder." />
+        <title>Caseload Calculator & Behavioral Definition Builder | Therapist Resources</title>
+        <meta name="description" content="Estimate your weekly caseload or use the Behavioral Definition Builder to describe symptoms and their impact in a treatment plan." />
       </Helmet>
 
       <div className="min-h-screen pt-20 pb-20 px-4 relative">
@@ -82,12 +82,11 @@ const WebAppsPage = () => {
               <Sparkles className="w-4 h-4" />
               Interactive Clinical Tools
             </span>
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 tr-grad-text drop-shadow-lg">
+            <h1 className="text-5xl max-[345px]:text-[2.625rem] md:text-7xl font-bold mb-8 tr-grad-text drop-shadow-lg">
               Smart Tools for <br /> Modern Therapists
             </h1>
             <p className="text-xl text-foreground/80 max-w-2xl mx-auto leading-relaxed">
-              Web-based applications designed to streamline your administrative tasks
-              and enhance your clinical effectiveness without the headache.
+              Estimate your caseload or turn a client’s description of a problem into a behavioral definition.
             </p>
           </motion.div>
         </div>
@@ -128,6 +127,7 @@ const WebAppsPage = () => {
                   <h3 className="text-xl font-bold leading-snug text-foreground mb-2">{app.title}</h3>
                   <p className="text-foreground/80 text-sm leading-relaxed mb-5 flex-grow">
                     {app.description}
+                    {app.title === 'Behavioral Definition Builder' && <> <a className="underline underline-offset-2" href="/blog/behavioral-definitions-treatment-planning/">See a worked example.</a></>}
                   </p>
 
                   <div className="mt-auto flex items-center justify-between gap-4">

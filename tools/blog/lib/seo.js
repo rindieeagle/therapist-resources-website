@@ -71,7 +71,7 @@ export function breadcrumbJsonLd(crumbs) {
 // Detects a "## Frequently asked questions" (or FAQ/FAQs) section: the
 // questions are the next-level-down headings, each answered by the paragraphs
 // that follow until the next heading. Matches the ghostwriting format.
-export function detectFaq(contentHtml) {
+export function detectFaq(contentHtml, authored = []) {
   const root = parse(contentHtml);
   const blocks = root.childNodes.filter((n) => n.nodeType === 1);
   const isHeading = (el) => /^H[1-6]$/i.test(el.rawTagName || '');
@@ -80,12 +80,36 @@ export function detectFaq(contentHtml) {
   const faqIdx = blocks.findIndex(
     (el) => isHeading(el) && /^(faqs?|frequently asked questions)\b/i.test(stripHtml(el.innerHTML))
   );
-  if (faqIdx === -1) return [];
+  if (faqIdx === -1) {
+    // Some articles use a bold question followed by the answer in the same
+    // paragraph, or a standalone heading. Only mark up published answers.
+    if (!authored?.length) return [];
+    const key = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const questions = new Set(authored.map(({ q }) => key(q)));
+    const items = [];
+    for (const [i, el] of blocks.entries()) {
+      const heading = isHeading(el);
+      const label = heading ? el : el.querySelector('strong');
+      if (!label) continue;
+      const q = stripHtml(label.innerHTML);
+      if (!questions.has(key(q))) continue;
+      const text = stripHtml(el.innerHTML);
+      if (!text.startsWith(q)) continue;
+      const next = blocks[i + 1];
+      const a = heading
+        ? (next?.tagName === 'P' ? stripHtml(next.innerHTML) : '')
+        : text.slice(q.length).trim();
+      if (a) items.push({ q, a });
+    }
+    return items;
+  }
 
   const faqLevel = level(blocks[faqIdx]);
   const items = [];
   let current = null;
   for (const el of blocks.slice(faqIdx + 1)) {
+    // Stop at the divider or resource links after the last answer.
+    if (el.tagName === 'HR' || (current?.a && el.querySelector('a[href*="mailchi.mp/encouragementink/clinical-audit-tool"]'))) break;
     if (isHeading(el)) {
       if (level(el) <= faqLevel) break;
       if (current?.a) items.push(current);

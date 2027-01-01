@@ -26,13 +26,13 @@ const Footer = () => {
           <div className="text-center">
             <h3 className="text-foreground font-bold mb-4 text-lg drop-shadow-md">Quick Links</h3>
             <nav className="space-y-2">
-              <a href="#home" className="block text-foreground/80 hover:text-primary transition-colors duration-300 font-medium">
+              <a href="/" className="block text-foreground/80 hover:text-primary transition-colors duration-300 font-medium">
                 Home
               </a>
-              <a href="#resources" className="block text-foreground/80 hover:text-primary transition-colors duration-300 font-medium">
+              <a href="/#resources" className="block text-foreground/80 hover:text-primary transition-colors duration-300 font-medium">
                 Resources
               </a>
-              <a href="#courses" className="block text-foreground/80 hover:text-primary transition-colors duration-300 font-medium">
+              <a href="/courses" className="block text-foreground/80 hover:text-primary transition-colors duration-300 font-medium">
                 Courses
               </a>
               {/* Static page outside the SPA router — mirror changes in tools/blog/templates/chrome.js */}

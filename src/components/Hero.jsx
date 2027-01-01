@@ -67,7 +67,7 @@ const Hero = () => {
             </div>
             <div>
               <div className="font-sans text-3xl font-extrabold text-primary dark:text-sky-300">4-course</div>
-              <div className="mt-1 text-sm text-foreground/70 dark:text-white/75">Write it Right documentation series</div>
+              <div className="mt-1 text-sm text-foreground/70 dark:text-white/75">Write it Right documentation bundle</div>
               <div className="mt-2"><CreditBadge courseLink={WIR_COURSE_LINKS.bundle} /></div>
             </div>
             <div>
@@ -116,9 +116,9 @@ const Hero = () => {
                 className="text-center md:text-left space-y-6"
               >
                 <div>
-                  <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-3">
+                  <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-3">
                     Rindie Eagle
-                  </h1>
+                  </h2>
                   <p className="text-xl md:text-2xl text-primary font-semibold">
                     (MA, LPCC)
                   </p>

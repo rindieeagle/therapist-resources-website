@@ -38,11 +38,11 @@ const CallToAction = () => {
             <div className="mt-3"><CreditBadge courseLink={WIR_COURSE_LINKS.bundle} onDark /></div>
 
             <h2 className="mx-auto mt-5 max-w-3xl font-sans text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl">
-              Complete the series. Document with confidence.
+              Write it Right course bundle
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              The Write it Right bundle takes you from intake to discharge, all based on the golden-thread framework. Build audit-ready notes that hold up, and get your evenings back.
+              Follow one client from the diagnostic assessment through discharge. The four courses cost $147 together or $47 each. You save $41 with the bundle.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">

@@ -9,7 +9,7 @@ const courses = [
     icon: ShieldCheck,
     link: HIPAA_2027_COURSE_LINK,
     action: 'View the Course',
-    description: 'Work through a records request and an email sent to the wrong person. This self-paced course for therapists and practice staff includes a HIPAA checklist and a course summary you can submit to your licensing board for review.',
+    description: 'Work through a records request and an email sent to the wrong person. This $15 course for therapists and practice staff includes a HIPAA checklist and a course summary for licensing board review.',
   },
 ];
 

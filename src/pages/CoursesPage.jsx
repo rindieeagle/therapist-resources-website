@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Helmet } from 'react-helmet';
+import CourseComparison from '@/components/CourseComparison';
 import GroupPracticeTraining from '@/components/GroupPracticeTraining';
 import CreditBadge from '@/components/CreditBadge';
 import { WIR_COURSE_LINKS } from '@/lib/wirCourseLinks';
@@ -17,61 +18,75 @@ const courses = [{
   cover: "/course-covers/2027-annual-hipaa.webp",
   coverBackground: "bg-[#0c314c]",
   duration: "1.5 Hours",
+  price: 15,
+  focus: "Privacy scenarios and a checklist for therapists and office staff.",
   enrollmentLink: HIPAA_2027_COURSE_LINK,
-  cta: "Enroll for $15"
+  cta: "Enroll"
 }, {
   title: "Write it Right Bundle",
-  description: "Get all four Write it Right documentation courses (SOAP Notes, Treatment Planning, Diagnostic Assessment, and Discharge & Treatment Summary) in one bundle and save $41 versus buying them individually.",
+  description: "Follow one client through Diagnostic Assessment, Treatment Planning, SOAP Notes and Discharge & Treatment Summary. The four courses include workbooks. The free introductory course is separate.",
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Save $41",
   cover: "/course-covers/write-it-right-bundle.webp",
   duration: "4 Courses",
+  price: 147,
+  focus: "All four documentation courses and workbooks, from assessment to discharge.",
   enrollmentLink: WIR_COURSE_LINKS.bundle,
   cta: "Get the Bundle"
 }, {
   title: "Write it Right: The Golden Thread & Medical Necessity",
-  description: "Establish the foundation of defensible documentation. Tie assessment, goals, and interventions into one continuous golden thread that demonstrates medical necessity.",
+  description: "See how a concern from the assessment becomes a treatment goal and how to document work on that goal in a progress note.",
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/golden-thread-foundations.webp",
   duration: "1 Hour",
+  price: 0,
+  focus: "An introduction to the golden thread and medical necessity.",
   enrollmentLink: WIR_COURSE_LINKS.foundations,
   isFree: true
 }, {
   title: "Write it Right: SOAP Notes",
-  description: "Master the art of writing effective SOAP notes. Clear, concise, and clinically sound documentation that saves you time.",
+  description: "Use sample notes and a workbook to practice documenting what you did in session, how the client responded and what you plan to do next.",
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/soap-notes.webp",
   duration: "2.5 Hours",
+  price: 47,
+  focus: "Sample progress notes and practice documenting interventions and client responses.",
   enrollmentLink: WIR_COURSE_LINKS.soapNotes
 }, {
   title: "Write it Right: Treatment Planning",
-  description: "Build treatment plans that are individualized, measurable, and audit-ready. Connect goals to interventions with confidence.",
+  description: "Use the assessment to write goals, measurable objectives and interventions specific to the client.",
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/treatment-planning.webp",
   duration: "1.5 Hours",
+  price: 47,
+  focus: "Writing goals and measurable objectives based on the assessment.",
   enrollmentLink: WIR_COURSE_LINKS.treatmentPlanning
 }, {
   title: "Write it Right: Diagnostic Assessment",
-  description: "Conduct and document thorough diagnostic assessments. From clinical interviews to differential diagnosis and written formulation.",
+  description: "Work through a clinical interview, consider other possible diagnoses and explain the reasoning behind your diagnosis.",
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/diagnostic-assessment.webp",
   duration: "3.5 Hours",
+  price: 47,
+  focus: "Documenting interview findings and diagnostic reasoning.",
   enrollmentLink: WIR_COURSE_LINKS.diagnosticAssessment
 }, {
   title: "Write it Right: Discharge & Treatment Summary",
-  description: "Close cases with well-documented discharge and treatment summaries that communicate outcomes and support continuity of care.",
+  description: "Summarize progress toward treatment goals, document the reason for discharge and describe any follow-up recommendations.",
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/discharge-summary.webp",
   duration: "2 Hours",
+  price: 47,
+  focus: "Documenting progress, discharge and follow-up plans.",
   enrollmentLink: WIR_COURSE_LINKS.discharge
 }, {
   title: "Sleep Hygiene 101",
-  description: "What is good sleep hygiene and how to do set up good sleep habits. Perfect for those wanting to know the science behind sleep.",
+  description: "Learn how daily habits affect sleep and how to set up a sleep routine.",
   instructor: "Rindie Eagle",
   level: "Intermediate",
   cover: "/course-covers/sleep-hygiene-101.webp",
@@ -80,7 +95,7 @@ const courses = [{
   enrollmentLink: "https://experts.45d.ai/site/rindie"
 }, {
   title: "Befriending Your Nervous System",
-  description: "This course is for people who are done trying to “calm down” and ready to understand what their body is actually doing.",
+  description: "Learn to recognize how your body responds to stress.",
   instructor: "Rindie Eagle",
   level: "Beginner",
   cover: "/course-covers/befriending-your-nervous-system.webp",
@@ -89,12 +104,12 @@ const courses = [{
   enrollmentLink: "https://experts.45d.ai/site/rindie"
 }, {
   title: "Guide to Motivation",
-  description: "Learn to effectively integrate mindfulness practices into your clinical work.",
+  description: "Explore what affects motivation and how to get started on a change.",
   instructor: "Rindie Eagle",
   level: "Beginner",
   cover: "/course-covers/guide-to-motivation.webp",
   coverBackground: "bg-[#f7eed7]",
-  duration: "1 Hours",
+  duration: "1 Hour",
   enrollmentLink: "https://experts.45d.ai/site/rindie"
 }, {
   title: "Attract Your Ideal Client",
@@ -186,8 +201,8 @@ const cardVariants = [
 const CoursesPage = () => {
   return <>
     <Helmet>
-      <title>Professional Courses | Rindie Eagle</title>
-      <meta name="description" content="Enroll in professional development courses for therapists. Expand your clinical skills with expert-led training." />
+      <title>Clinical Documentation & HIPAA Courses | Therapist Resources</title>
+      <meta name="description" content="Compare NBCC credit hours and prices for SOAP notes, treatment planning, diagnostic assessment, discharge and HIPAA training for therapists and group practices." />
     </Helmet>
 
     <div className="min-h-screen pt-20 pb-20 px-4">
@@ -205,7 +220,7 @@ const CoursesPage = () => {
             }} transition={{
               duration: 0.6
             }} className="text-4xl md:text-6xl font-bold mb-6 tr-grad-text">
-              Professional Development
+              Continuing Education for Therapists
             </motion.h1>
             <motion.p initial={{
               opacity: 0
@@ -214,12 +229,13 @@ const CoursesPage = () => {
             }} transition={{
               duration: 0.6,
               delay: 0.2
-            }} className="text-xl text-foreground/90">Deepen your clinical expertise with comprehensive, yet quick courses.</motion.p>
+            }} className="text-xl text-foreground/90">Clinical documentation and HIPAA training from Therapist Resources, NBCC Approved Continuing Education Provider No. 8223.</motion.p>
           </div>
         </div>
       </div>
 
       <GroupPracticeTraining />
+      <CourseComparison courses={courses} />
 
       {/* Courses Grid */}
       <div className="container mx-auto max-w-6xl">
@@ -264,7 +280,8 @@ const CoursesPage = () => {
                   className="w-full rounded-xl bg-gradient-to-r from-primary to-sky-600 py-5 text-sm font-bold text-primary-foreground border-0 shadow-lg shadow-cyan-900/20 transition-all duration-300 hover:from-primary/90 hover:to-sky-500 hover:shadow-cyan-500/40"
                 >
                   <a href={course.enrollmentLink} target="_blank" rel="noopener noreferrer">
-                    {course.cta || "Enroll Now"}
+                    {course.cta || (course.price == null ? 'Enroll Now' : 'Enroll')}
+                    {course.isFree ? ' for Free' : course.price ? ' for $' + course.price : ''}
                   </a>
                 </Button>
                 <div className="flex items-center gap-2 border-t border-border pt-3 text-sm font-medium text-foreground/70 dark:border-white/10 dark:text-white/75">

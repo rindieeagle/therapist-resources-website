@@ -48,6 +48,10 @@ function loadPosts() {
       warnings.push(`content/blog/${file}: status "${post.status}" — skipped`);
       continue;
     }
+    // The guest credit is in the original article body, not the WordPress byline field.
+    if (post.id === 51 && !post.byline && post.content.includes('Written by blog guest author')) {
+      post.byline = 'Renee Devine, MS, LMHC';
+    }
     validatePost(file, post);
     posts.push(post);
   }
@@ -64,7 +68,7 @@ function loadPosts() {
 
 // Normalize a question for comparison (case/space-insensitive, no trailing punctuation).
 function normQuestion(s) {
-  return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim().replace(/[?.!]+$/, '');
+  return String(s || '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim().replace(/[?.!]+$/, '');
 }
 
 // AEO/GEO data-contract guardrails. Defensive: fields are only checked when
@@ -82,7 +86,7 @@ function validatePost(file, post) {
   if (Array.isArray(post.faq) && post.faq.length) {
     const keys = post.faq.map((f) => normQuestion(f.q));
     if (new Set(keys).size !== keys.length) throw new Error(`${where}: duplicate FAQ question(s)`);
-    const visible = detectFaq(post.content).map((f) => normQuestion(f.q));
+    const visible = detectFaq(post.content, post.faq).map((f) => normQuestion(f.q));
     const structured = new Set(keys);
     const missing = visible.filter((q) => !structured.has(q));
     const extra = keys.filter((q) => !visible.includes(q));
@@ -187,7 +191,7 @@ function main() {
     const html = renderPostPage({
       post,
       contentHtml,
-      faqItems: post.faq?.length ? post.faq : detectFaq(contentHtml),
+      faqItems: detectFaq(contentHtml, post.faq),
       featuredSrc: post._cardImage,
       prev: posts[i - 1] ?? null,
       next: posts[i + 1] ?? null,

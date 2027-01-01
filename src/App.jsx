@@ -17,8 +17,8 @@ function App() {
   return (
     <>
       <Helmet>
-        <title>Therapist Resources - Rindie Eagle (MA, LPCC)</title>
-        <meta name="description" content="Professional therapy resources, courses, and digital products designed by Rindie Eagle. From session-ready materials to clinical tools, everything you need with no prep time required." />
+        <title>Therapist Resources | Clinical Documentation & CE Courses</title>
+        <meta name="description" content="Find clinical documentation courses, SOAP note examples, treatment planning tools and free client handouts for therapists from Rindie Eagle, MA, LPCC." />
         <link rel="canonical" href={canonical} />
       </Helmet>
       

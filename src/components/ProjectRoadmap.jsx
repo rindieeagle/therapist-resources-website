@@ -8,8 +8,9 @@ import FreeBadge from '@/components/FreeBadge';
 const milestones = [
   {
     title: 'The Golden Thread & Medical Necessity Course',
+    reading: ['/blog/golden-thread-documentation/', 'Read about the golden thread'],
     description:
-      'Establish the foundation of defensible documentation. Tie assessment, goals, and interventions into one continuous golden thread that demonstrates medical necessity.',
+      'See how a concern from the assessment becomes a treatment goal and how to document work on that goal in a progress note.',
     icon: Waypoints,
     status: 'done',
     link: WIR_COURSE_LINKS.foundations,
@@ -19,8 +20,9 @@ const milestones = [
   },
   {
     title: 'SOAP Notes Course',
+    reading: ['/blog/soap-notes-for-therapists/', 'See what goes in each SOAP section'],
     description:
-      'Master the art of writing effective SOAP notes. Clear, concise, and clinically sound documentation that saves you time.',
+      'Use sample notes and a workbook to practice documenting what you did in session, how the client responded and what you plan to do next.',
     icon: BookOpen,
     status: 'done',
     link: WIR_COURSE_LINKS.soapNotes,
@@ -30,7 +32,7 @@ const milestones = [
   {
     title: 'Treatment Planning Course',
     description:
-      'Build treatment plans that are individualized, measurable, and audit-ready. Connect goals to interventions with confidence.',
+      'Use the assessment to write goals, measurable objectives and interventions specific to the client.',
     icon: ClipboardList,
     status: 'done',
     link: WIR_COURSE_LINKS.treatmentPlanning,
@@ -40,7 +42,7 @@ const milestones = [
   {
     title: 'Diagnostic Assessment Course',
     description:
-      'Conduct and document thorough diagnostic assessments. From clinical interviews to differential diagnosis and written formulation.',
+      'Work through a clinical interview, consider other possible diagnoses and explain the reasoning behind your diagnosis.',
     icon: FileSearch,
     status: 'done',
     link: WIR_COURSE_LINKS.diagnosticAssessment,
@@ -50,7 +52,7 @@ const milestones = [
   {
     title: 'Discharge & Treatment Summary Course',
     description:
-      'Close cases with well-documented discharge and treatment summaries that communicate outcomes and support continuity of care.',
+      'Summarize progress toward treatment goals, document the reason for discharge and describe any follow-up recommendations.',
     icon: FileText,
     status: 'done',
     link: WIR_COURSE_LINKS.discharge,
@@ -100,7 +102,7 @@ const ProjectRoadmap = () => {
             Clinical Documentation Series
           </p>
           <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
-            Five courses that build on each other to give you a complete clinical documentation skill set.
+            Start with the free introductory course or choose one of the four paid courses. The bundle includes all four paid courses.
           </p>
         </motion.div>
 
@@ -170,6 +172,7 @@ const ProjectRoadmap = () => {
                   </div>
                   <p className="text-foreground/70 leading-relaxed text-sm md:text-base">
                     {milestone.description}
+                    {milestone.reading && <> <a className="underline underline-offset-2" href={milestone.reading[0]}>{milestone.reading[1]}</a>.</>}
                   </p>
 
                   {isDone && milestone.link && (

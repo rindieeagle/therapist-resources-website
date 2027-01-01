@@ -15,6 +15,7 @@ const Header = () => {
   // Preserve section links when the page first loads or the route changes.
   useEffect(() => {
     const section = document.getElementById(location.hash.slice(1));
+    if (section instanceof HTMLDetailsElement) section.open = true;
     if (section) section.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [location.pathname, location.hash]);

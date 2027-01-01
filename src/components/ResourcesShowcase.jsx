@@ -47,7 +47,7 @@ const ResourcesShowcase = () => {
       description: ( // Updated description
 
         <>
-          Ready-to-use courses designed for therapists. Includes:
+          Choose a course for yourself or your staff.
           <ul className="list-disc list-inside mt-2 text-foreground/70">
             <li><a className="underline underline-offset-2" href={HIPAA_2027_COURSE_LINK}>2027 Annual HIPAA Training</a></li>
             <li>Write it Right Clinical Documentation Training Series</li>
@@ -55,7 +55,7 @@ const ResourcesShowcase = () => {
             <li>Sleep Hygiene 101 Course</li>
             <li>Befriending Your Nervous System Course</li>
           </ul>
-          <p className="mt-2">Each course is crafted to integrate seamlessly into your therapeutic practice.</p>
+          <p className="mt-2">See <a className="underline underline-offset-2" href="/courses#compare-courses">prices and NBCC credit hours</a> for continuing education courses.</p>
         </>
       ),
       gradient: 'from-teal-500 to-emerald-500',
@@ -66,12 +66,12 @@ const ResourcesShowcase = () => {
       title: 'Web Apps', // Changed title to Web Apps
       description: ( // Updated description
         <>
-          Interactive tools built for therapists. Features:
+          Plan your caseload or work on a treatment plan.
           <ul className="list-disc list-inside mt-2 text-foreground/70">
-            <li>Behavioral Definition Builder (part of Golden Thread Therapist Resources)</li>
+            <li>Behavioral Definition Builder</li>
             <li>Caseload Calculator</li>
           </ul>
-          <p className="mt-2">The Behavioral Definition Builder is complete and ready to use.</p>
+          <p className="mt-2">See <a className="underline underline-offset-2" href="/blog/behavioral-definitions-goals-objectives/">examples of treatment goals and measurable objectives</a>.</p>
         </>
       ),
       gradient: 'from-teal-500 to-primary',

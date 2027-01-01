@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
 import { freebieTopics, joinPremiumUrl, libraryUrl, memberUrl, premiumTopics } from '../../src/lib/freebies.js';
-import { HIPAA_2027_COURSE_LINK } from '../../src/lib/nbcc.js';
+import { HIPAA_2027_COURSE_LINK, NBCC_CREDIT_HOURS } from '../../src/lib/nbcc.js';
 import { WIR_COURSE_LINKS } from '../../src/lib/wirCourseLinks.js';
 
 const dist = path.resolve('dist');
@@ -32,7 +32,8 @@ for (const [route, file, content] of pages) {
   assert.equal(document.querySelectorAll('meta[name="description"]').length, 1);
   assert.ok(document.querySelector('meta[name="description"]').getAttribute('content').length > 40);
   assert.equal(document.querySelectorAll('title').length, 1);
-  const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').text)['@graph'];
+  const schemas = document.querySelectorAll('script[type="application/ld+json"]').map(node => JSON.parse(node.text));
+  const graph = schemas.find(schema => schema['@graph'])['@graph'];
   assert.equal(graph.find(item => item['@type'] === 'WebPage').url, `https://therapistresources.com${route}`);
   assert.ok(document.querySelector('noscript').text.includes('opacity: 1 !important'), `${route}: animation content hidden without JS`);
   assert.ok(document.querySelector('footer').text.includes('ACEP No. 8223'));
@@ -51,6 +52,11 @@ for (const [route, file, content] of pages) {
     }
   }
   if (route === '/') {
+    const questions = document.querySelectorAll('#questions details');
+    assert.ok(questions.length, 'Missing homepage questions');
+    const faq = schemas.find(schema => schema['@type'] === 'FAQPage');
+    assert.deepEqual(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]),
+      questions.map(row => [row.querySelector('summary').text.trim(), row.querySelector('p').text.trim()]));
     assert.ok(!document.querySelector('main').text.includes('2026 Roadmap'));
     const hipaa = document.querySelector(`#more-courses a[href="${HIPAA_2027_COURSE_LINK}"]`);
     assert.ok(hipaa?.closest('li').text.includes('1.5 NBCC credit hours'), 'Check the HIPAA timeline link and credit');
@@ -94,6 +100,21 @@ for (const [route, file, content] of pages) {
     assert.ok(!html.includes('list-manage.com/subscribe/post'), 'The old Mailchimp signup action should not be on the homepage');
   }
   if (route === '/courses') {
+    const rows = document.querySelectorAll('#compare-courses tbody tr');
+    const list = schemas.find(schema => schema['@type'] === 'ItemList');
+    assert.equal(rows.length, Object.keys(NBCC_CREDIT_HOURS).length);
+    assert.equal(list.itemListElement.length, rows.length);
+    for (const [index, row] of rows.entries()) {
+      const url = row.querySelector('a').getAttribute('href');
+      const { item } = list.itemListElement[index];
+      assert.equal(item['@type'], 'Course');
+      assert.equal(item.url, url);
+      assert.equal(item.offers.url, url);
+      assert.equal(item.offers.priceCurrency, 'USD');
+      assert.equal(item.isAccessibleForFree, item.offers.price === 0);
+      assert.deepEqual(row.querySelectorAll('td').map(cell => cell.text.trim()),
+        [item.isAccessibleForFree ? 'Free' : '$' + item.offers.price, String(NBCC_CREDIT_HOURS[url])]);
+    }
     for (const [key, title, credit] of wirCourses) {
       const heading = document.querySelectorAll('main h3').find(item => item.text === title);
       assert.ok(heading, `${route}: missing card for ${title}`);

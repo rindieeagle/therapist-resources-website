@@ -3,6 +3,6 @@
 > Courses, workbooks and clinical tools for therapists.
 
 ## Pages
-- [Professional Courses | Rindie Eagle](https://therapistresources.com/courses): Enroll in professional development courses for therapists. Expand your clinical skills with expert-led training.
-- [Therapist Resources - Rindie Eagle (MA, LPCC)](https://therapistresources.com/): Professional therapy resources, courses, and digital products designed by Rindie Eagle. From session-ready materials to clinical tools, everything you need with no prep time required.
-- [Web Apps & Tools | Rindie Eagle](https://therapistresources.com/web-apps): Interactive clinical tools and web applications for therapists. Streamline your practice with our Caseload Calculator and Behavioral Definition Builder.
+- [Caseload Calculator & Behavioral Definition Builder | Therapist Resources](https://therapistresources.com/web-apps): Estimate your weekly caseload or use the Behavioral Definition Builder to describe symptoms and their impact in a treatment plan.
+- [Clinical Documentation & HIPAA Courses | Therapist Resources](https://therapistresources.com/courses): Compare NBCC credit hours and prices for SOAP notes, treatment planning, diagnostic assessment, discharge and HIPAA training for therapists and group practices.
+- [Therapist Resources | Clinical Documentation & CE Courses](https://therapistresources.com/): Find clinical documentation courses, SOAP note examples, treatment planning tools and free client handouts for therapists from Rindie Eagle, MA, LPCC.
