@@ -86,6 +86,22 @@ export function rewritePostHtml(post, { knownSlugs, publicDir }) {
         warnings.push(`#${post.id} ${post.slug}: image not mirrored locally, hotlinking ${src}`);
       }
     }
+    // Older WordPress embeds omit labels and dimensions for these reusable resources.
+    const name = img.getAttribute('src')?.split('/').pop() || '';
+    if (!img.getAttribute('alt')?.trim()) {
+      const labels = [
+        [/^foundations_MCG_Thumb/i, 'Free Golden Thread and Medical Necessity primer'],
+        [/^bundle_thumb/i, 'Write it Right documentation course bundle'],
+        [/^BDB-Gumroad-banner_attract_ideal_client/i, 'Attract Your Ideal Client workbook'],
+        [/^Copy-of-Fresh-HIPAA-AI-Integration-for-Therapists/i, 'ChatGPT for Clinicians'],
+      ];
+      const match = labels.find(([pattern]) => pattern.test(name));
+      if (match) img.setAttribute('alt', match[1]);
+    }
+    if (name === 'Screen-Shot-2026-03-31-at-5.48.56-AM.webp') {
+      img.setAttribute('width', '1600');
+      img.setAttribute('height', '1621');
+    }
     if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
     img.setAttribute('decoding', 'async');
   }

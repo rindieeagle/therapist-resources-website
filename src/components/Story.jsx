@@ -11,9 +11,24 @@ const Story = () => {
     const src = 'https://paperform.co/__embed.min.js';
     if (document.querySelector(`script[src="${src}"]`)) return;
 
-    const script = document.createElement('script');
-    script.src = src;
-    document.body.appendChild(script);
+    const loadForm = () => {
+      if (document.querySelector(`script[src="${src}"]`)) return;
+      const script = document.createElement('script');
+      script.src = src;
+      document.body.appendChild(script);
+    };
+    const signup = document.getElementById('happy-therapist-signup');
+    if (!signup || !window.IntersectionObserver || window.location.hash === '#happy-therapist-signup') {
+      loadForm();
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      loadForm();
+    }, { rootMargin: '600px 0px' });
+    observer.observe(signup);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {

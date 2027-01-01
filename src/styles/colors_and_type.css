@@ -6,7 +6,7 @@
 
 
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap");
+/* Inter and Playfair Display load from the document head. */
 
 /* ----- Display font: Plus Jakarta Sans, self-hosted -----
    Wired locally so the display font works even without the Google Fonts link.

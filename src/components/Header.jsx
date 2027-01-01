@@ -1,10 +1,12 @@
 
+import { SHOP_URL } from '@/lib/shop';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useLocation } from 'react-router-dom';
 import ThemeToggle from '@/components/ThemeToggle';
+import { logoImage } from '@/lib/brandImages';
 import { useTheme } from '@/lib/theme';
 
 const Header = () => {
@@ -29,7 +31,7 @@ const Header = () => {
     { name: 'Web Apps', path: '/web-apps' },
     // Blog is static HTML outside the SPA router — must be a full page load
     { name: 'Blog', path: '/blog/', isStaticPage: true },
-    { name: 'Shop', path: 'https://reagleeagle.gumroad.com/?section=SoACiIzAf7Uk2VwpGfH5Xg%3D%3D' },
+    { name: 'Shop', path: SHOP_URL },
     { name: 'Contact', path: 'https://rindieme.formaloo.me/contact' }
   ];
 
@@ -49,7 +51,7 @@ const Header = () => {
               className="flex items-center gap-2"
             >
               <img
-                src={theme === 'dark' ? '/tr-rectangle-logo-on-blue.png' : '/tr-rectangle-logo-on-white.png'}
+                {...logoImage(theme)}
                 alt="Therapist Resources Logo"
                 className="h-8 sm:h-10 w-auto"
               />

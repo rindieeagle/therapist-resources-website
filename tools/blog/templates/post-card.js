@@ -18,8 +18,10 @@ export function formatDate(wpDate) {
 export function postCard(post, { imageSrc }) {
   const url = `/blog/${post.slug}/`;
   const title = decodeEntities(post.title);
+  const dimensions = post.featured?.width && post.featured?.height
+    ? ` width="${post.featured.width}" height="${post.featured.height}"` : '';
   const image = imageSrc
-    ? `<img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(post.featured?.alt || title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />`
+    ? `<img src="${escapeHtml(imageSrc)}"${dimensions} alt="${escapeHtml(post.featured?.alt || title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />`
     : `<div class="w-full h-full flex flex-col items-center justify-center text-muted-foreground space-y-2"><span class="text-sm font-medium">No Image</span></div>`;
 
   return `<article class="group relative flex flex-col h-full glass rounded-3xl overflow-hidden shadow-2xl hover:shadow-violet-500/20 hover:-translate-y-1 transition-all duration-300">

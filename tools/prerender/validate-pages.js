@@ -35,8 +35,14 @@ for (const [route, file, content] of pages) {
   const schemas = document.querySelectorAll('script[type="application/ld+json"]').map(node => JSON.parse(node.text));
   const graph = schemas.find(schema => schema['@graph'])['@graph'];
   assert.equal(graph.find(item => item['@type'] === 'WebPage').url, `https://therapistresources.com${route}`);
-  assert.ok(document.querySelector('noscript').text.includes('opacity: 1 !important'), `${route}: animation content hidden without JS`);
+  assert.ok(document.querySelectorAll('noscript').some(el => el.text.includes('opacity: 1 !important')), `${route}: animation content hidden without JS`);
   assert.ok(document.querySelector('footer').text.includes('ACEP No. 8223'));
+  const shopLink = document.querySelector('header a[href="https://www.etsy.com/shop/Resources4Therapists"]');
+  assert.equal(shopLink?.text.trim(), 'Shop', route + ' should link to the Etsy shop');
+  for (const img of document.querySelectorAll('img')) {
+    assert.ok(img.getAttribute('width') > 0 && img.getAttribute('height') > 0, img.getAttribute('src'));
+    assert.ok(img.getAttribute('alt')?.trim() || img.getAttribute('aria-hidden') === 'true', img.getAttribute('src'));
+  }
   const links = document.querySelectorAll('main a[href]');
   assert.ok(links.length >= 2, `${route}: missing crawlable links`);
   if (route === '/' || route === '/courses') {

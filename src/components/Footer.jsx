@@ -2,8 +2,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Linkedin, Mail, Heart, Facebook } from 'lucide-react';
+import { logoImage } from '@/lib/brandImages';
 import { useTheme } from '@/lib/theme';
-import { NBCC_APPROVAL_STATEMENT, NBCC_LOGO } from '@/lib/nbcc';
+import { NBCC_APPROVAL_STATEMENT, NBCC_LOGO, NBCC_LOGO_SRCSET } from '@/lib/nbcc';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -18,7 +19,7 @@ const Footer = () => {
           {/* Brand Section */}
           <div className="text-center sm:text-left sm:col-span-2 md:col-span-1">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-4">
-              <img src={theme === 'dark' ? '/tr-rectangle-logo-on-blue.png' : '/tr-rectangle-logo-on-white.png'} alt="Therapist Resources" className="h-auto w-44 max-w-full sm:w-52 md:w-56 object-contain" />
+              <img {...logoImage(theme, true)} loading="lazy" alt="Therapist Resources" className="h-auto w-44 max-w-full sm:w-52 md:w-56 object-contain" />
             </div>
           </div>
 
@@ -82,7 +83,7 @@ const Footer = () => {
         </div>
 
         <div aria-label="NBCC provider approval" className="flex flex-col sm:flex-row items-center gap-5 py-6 border-t border-border">
-          <img src={NBCC_LOGO} alt="NBCC Approved Continuing Education Provider" width="96" height="96" className="h-24 w-24 shrink-0 bg-white object-contain" />
+          <img src={NBCC_LOGO} srcSet={NBCC_LOGO_SRCSET} loading="lazy" alt="NBCC Approved Continuing Education Provider" width="96" height="96" className="h-24 w-24 shrink-0 bg-white object-contain" />
           <p className="text-sm leading-relaxed text-foreground/80 text-left">{NBCC_APPROVAL_STATEMENT}</p>
         </div>
 

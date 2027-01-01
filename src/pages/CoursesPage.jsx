@@ -16,6 +16,7 @@ const courses = [{
   instructor: "Rindie Eagle, MA, LPCC",
   level: "Home Study",
   cover: "/course-covers/2027-annual-hipaa.webp",
+  coverWidth: 1080, coverHeight: 675,
   coverBackground: "bg-[#0c314c]",
   duration: "1.5 Hours",
   price: 15,
@@ -28,6 +29,7 @@ const courses = [{
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Save $41",
   cover: "/course-covers/write-it-right-bundle.webp",
+  coverWidth: 1080, coverHeight: 720,
   duration: "4 Courses",
   price: 147,
   focus: "All four documentation courses and workbooks, from assessment to discharge.",
@@ -39,6 +41,7 @@ const courses = [{
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/golden-thread-foundations.webp",
+  coverWidth: 1080, coverHeight: 720,
   duration: "1 Hour",
   price: 0,
   focus: "An introduction to the golden thread and medical necessity.",
@@ -50,6 +53,7 @@ const courses = [{
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/soap-notes.webp",
+  coverWidth: 1080, coverHeight: 720,
   duration: "2.5 Hours",
   price: 47,
   focus: "Sample progress notes and practice documenting interventions and client responses.",
@@ -60,6 +64,7 @@ const courses = [{
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/treatment-planning.webp",
+  coverWidth: 1080, coverHeight: 720,
   duration: "1.5 Hours",
   price: 47,
   focus: "Writing goals and measurable objectives based on the assessment.",
@@ -70,6 +75,7 @@ const courses = [{
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/diagnostic-assessment.webp",
+  coverWidth: 1080, coverHeight: 720,
   duration: "3.5 Hours",
   price: 47,
   focus: "Documenting interview findings and diagnostic reasoning.",
@@ -80,6 +86,7 @@ const courses = [{
   instructor: "Rindie Eagle, MA, LPCC & Renee Devine, MS, LMHC",
   level: "Beginner",
   cover: "/course-covers/discharge-summary.webp",
+  coverWidth: 1080, coverHeight: 720,
   duration: "2 Hours",
   price: 47,
   focus: "Documenting progress, discharge and follow-up plans.",
@@ -90,6 +97,7 @@ const courses = [{
   instructor: "Rindie Eagle",
   level: "Intermediate",
   cover: "/course-covers/sleep-hygiene-101.webp",
+  coverWidth: 999, coverHeight: 424,
   coverBackground: "bg-[#f7eed7]",
   duration: "2 Hours",
   enrollmentLink: "https://experts.45d.ai/site/rindie"
@@ -99,6 +107,7 @@ const courses = [{
   instructor: "Rindie Eagle",
   level: "Beginner",
   cover: "/course-covers/befriending-your-nervous-system.webp",
+  coverWidth: 999, coverHeight: 424,
   coverBackground: "bg-[#f7eed7]",
   duration: "1.5 Hours",
   enrollmentLink: "https://experts.45d.ai/site/rindie"
@@ -108,6 +117,7 @@ const courses = [{
   instructor: "Rindie Eagle",
   level: "Beginner",
   cover: "/course-covers/guide-to-motivation.webp",
+  coverWidth: 999, coverHeight: 424,
   coverBackground: "bg-[#f7eed7]",
   duration: "1 Hour",
   enrollmentLink: "https://experts.45d.ai/site/rindie"
@@ -117,6 +127,7 @@ const courses = [{
   instructor: "Rindie Eagle",
   level: "Workbook",
   cover: "/course-covers/attract-your-ideal-client.webp",
+  coverWidth: 1024, coverHeight: 576,
   enrollmentLink: "https://drive.google.com/file/d/1_lnW1KFYhhN78Xl7hh0qk6vytT6XuJX7/view?usp=drive_link",
   cta: "Download Workbook",
   isWorkbook: true
@@ -208,7 +219,7 @@ const CoursesPage = () => {
     <div className="min-h-screen pt-20 pb-20 px-4">
       {/* Hero Section */}
       <div className="relative rounded-3xl overflow-hidden h-[40vh] min-h-[400px]">
-        <img src="/rainbowbrain.png" alt="Professional Courses" className="absolute inset-0 w-full h-full object-cover" />
+        <img src="/rainbowbrain.webp" width="1000" height="1000" alt="Multicolored illustration of the brain" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/80 to-primary/40 backdrop-blur-sm flex items-center justify-center">
           <div className="text-center p-6 max-w-3xl">
             <motion.h1 initial={{
@@ -249,7 +260,8 @@ const CoursesPage = () => {
             <div className={`aspect-[3/2] overflow-hidden border-b border-border ${course.coverBackground || 'bg-white'}`}>
               <img
                 src={course.cover}
-                alt=""
+                width={course.coverWidth} height={course.coverHeight}
+                alt={course.title + " course cover"}
                 loading={index < 3 ? 'eager' : 'lazy'}
                 decoding="async"
                 className="h-full w-full object-contain"

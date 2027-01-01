@@ -1,12 +1,13 @@
 // Per-post article page: breadcrumb, byline, featured image, .blog-prose
 // body, tag chips, prev/next, related posts, and course/shop CTA.
 
+import { SHOP_URL } from '../../../src/lib/shop.js';
 import { SITE, escapeHtml, decodeEntities } from '../lib/content.js';
 import { pageShell } from './chrome.js';
 import { deriveMeta, blogPostingJsonLd, breadcrumbJsonLd, faqJsonLd, DEFAULT_BYLINE } from '../lib/seo.js';
 import { postCard, formatDate } from './post-card.js';
 
-const SHOP_URL = 'https://reagleeagle.gumroad.com/?section=SoACiIzAf7Uk2VwpGfH5Xg%3D%3D';
+
 
 function tagChips(tags) {
   if (!tags?.length) return '';

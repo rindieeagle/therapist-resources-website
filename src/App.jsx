@@ -18,7 +18,7 @@ function App() {
     <>
       <Helmet>
         <title>Therapist Resources | Clinical Documentation & CE Courses</title>
-        <meta name="description" content="Find clinical documentation courses, SOAP note examples, treatment planning tools and free client handouts for therapists from Rindie Eagle, MA, LPCC." />
+        <meta name="description" content="Therapist Resources offers clinical documentation courses with NBCC credit, SOAP note examples, treatment planning tools and free handouts for therapists." />
         <link rel="canonical" href={canonical} />
       </Helmet>
       

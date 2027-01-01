@@ -1,3 +1,4 @@
+import { SHOP_URL } from '@/lib/shop';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FolderOpen, GraduationCap, Users, Zap } from 'lucide-react';
@@ -123,7 +124,7 @@ const ResourcesShowcase = () => {
         </>
       ),
       gradient: 'from-[#1B5A7E] to-[#9F90C9]',
-      link: 'https://www.etsy.com/shop/Resources4Therapists',
+      link: SHOP_URL,
       action: 'Shop Toolkits on Etsy',
       wholeCardLink: true
     }

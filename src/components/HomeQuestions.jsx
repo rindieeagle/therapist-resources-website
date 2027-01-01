@@ -25,6 +25,16 @@ const questions = [
     links: [['See a sample dashboard', 'https://dashboard.therapistresources.com/sample?sample=1'], ['Group HIPAA training', 'https://dashboard.therapistresources.com/hipaa-training'], ['Individual HIPAA training', HIPAA_2027_COURSE_LINK]],
   },
   {
+    question: 'What can I use in session when a client has a hard time describing stress?',
+    answer: 'Open the Nervous System Check-In with your client. Ask them to think of a recent stressful situation and describe what they noticed in their body. You can also use Stress at a Glance to start that conversation.',
+    links: [['Find both handouts in the free library', '#freebies']],
+  },
+  {
+    question: 'How can I use AI to draft a client handout?',
+    answer: 'Start with a general topic and leave out client information. For example, try “Write a one-page handout for adults on how to notice early signs of stress. Include a blank space for the reader to list their own signs.” Check the information and edit the wording before you share it.',
+    links: [['Read about ChatGPT for clinicians', '/blog/chatgpt-for-clinicians/']],
+  },
+  {
     question: 'Do I need to join the community to get free handouts?',
     answer: 'You can browse the free handouts without joining. For stress management worksheets, search for “stress” or open the stress, nervous system and DBT section. Community members also get the full set of Clinical Documentation Quick Sheets and the Golden Thread checklist for free.',
     links: [['Find a free handout', '#freebies'], ['Browse Premium resources', '#premium-resources']],

@@ -5,4 +5,4 @@
 ## Pages
 - [Caseload Calculator & Behavioral Definition Builder | Therapist Resources](https://therapistresources.com/web-apps): Estimate your weekly caseload or use the Behavioral Definition Builder to describe symptoms and their impact in a treatment plan.
 - [Clinical Documentation & HIPAA Courses | Therapist Resources](https://therapistresources.com/courses): Compare NBCC credit hours and prices for SOAP notes, treatment planning, diagnostic assessment, discharge and HIPAA training for therapists and group practices.
-- [Therapist Resources | Clinical Documentation & CE Courses](https://therapistresources.com/): Find clinical documentation courses, SOAP note examples, treatment planning tools and free client handouts for therapists from Rindie Eagle, MA, LPCC.
+- [Therapist Resources | Clinical Documentation & CE Courses](https://therapistresources.com/): Therapist Resources offers clinical documentation courses with NBCC credit, SOAP note examples, treatment planning tools and free handouts for therapists.

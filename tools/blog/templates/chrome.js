@@ -3,11 +3,13 @@
 // class-for-class (minus entrance animations). If those components change
 // structurally, mirror the change here.
 
+import { logoImage } from '../../../src/lib/brandImages.js';
+import { SHOP_URL } from '../../../src/lib/shop.js';
 import { SITE, escapeHtml } from '../lib/content.js';
-import { NBCC_APPROVAL_STATEMENT, NBCC_LOGO } from '../../../src/lib/nbcc.js';
+import { NBCC_APPROVAL_STATEMENT, NBCC_LOGO, NBCC_LOGO_SRCSET } from '../../../src/lib/nbcc.js';
 
 const GA_ID = 'G-QVC5HWYFGL';
-const SHOP_URL = 'https://reagleeagle.gumroad.com/?section=SoACiIzAf7Uk2VwpGfH5Xg%3D%3D';
+
 const CONTACT_URL = 'https://rindieme.formaloo.me/contact';
 
 const icon = (paths, cls = 'w-5 h-5') =>
@@ -40,9 +42,11 @@ const NAV_ITEMS = [
   { name: 'Contact', href: CONTACT_URL, external: true },
 ];
 
-const logoImgs = (cls) =>
-  `<img src="/tr-rectangle-logo-on-white.png" alt="Therapist Resources Logo" class="${cls} dark:hidden" />` +
-  `<img src="/tr-rectangle-logo-on-blue.png" alt="Therapist Resources Logo" class="${cls} hidden dark:block" />`;
+const logoImgs = (cls, footer = false) => ['light', 'dark'].map(theme => {
+  const { src, srcSet, sizes, width, height } = logoImage(theme, footer);
+  const visibility = theme === 'dark' ? 'hidden dark:block' : 'dark:hidden';
+  return `<img src="${src}" srcset="${srcSet}" sizes="${sizes}" width="${width}" height="${height}"${footer ? ' loading="lazy"' : ''} alt="Therapist Resources Logo" class="${cls} ${visibility}" />`;
+}).join('');
 
 const themeToggleButton = (extraCls = '') =>
   `<button type="button" class="js-theme-toggle inline-flex items-center justify-center rounded-md h-10 w-10 text-foreground hover:bg-accent transition-colors ${extraCls}" aria-label="Toggle dark mode">
@@ -98,7 +102,7 @@ function footerHtml() {
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-8">
         <div class="text-center sm:text-left sm:col-span-2 md:col-span-1">
           <div class="flex items-center justify-center sm:justify-start gap-2 mb-4">
-            ${logoImgs('h-auto w-44 max-w-full sm:w-52 md:w-56 object-contain')}
+            ${logoImgs('h-auto w-44 max-w-full sm:w-52 md:w-56 object-contain', true)}
           </div>
         </div>
         <div class="text-center">
@@ -121,7 +125,7 @@ function footerHtml() {
         </div>
       </div>
       <div aria-label="NBCC provider approval" class="flex flex-col sm:flex-row items-center gap-5 py-6 border-t border-border">
-        <img src="${NBCC_LOGO}" alt="NBCC Approved Continuing Education Provider" width="96" height="96" class="h-24 w-24 shrink-0 bg-white object-contain" />
+        <img src="${NBCC_LOGO}" srcset="${NBCC_LOGO_SRCSET}" loading="lazy" alt="NBCC Approved Continuing Education Provider" width="96" height="96" class="h-24 w-24 shrink-0 bg-white object-contain" />
         <p class="text-sm leading-relaxed text-foreground/80 text-left">${escapeHtml(NBCC_APPROVAL_STATEMENT)}</p>
       </div>
       <div class="pt-8 border-t border-border text-center">
@@ -207,9 +211,8 @@ ${ogExtra}  ${jsonLdBlocks}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
   <script>
     (function () {
       try {
